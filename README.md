@@ -175,6 +175,23 @@ $\overline{\mathbb F}_5$ and $\mathbb C$. Whether any direction survives
 with all four vertex sums nonzero remains open.
 [Direction locus](manuscript/03-complexity/collision-kernel-quadrics.tex) · [Fixed-face proof](manuscript/03-complexity/common-line-image-certificate.tex)
 
+On the remaining locus each geometric direction has 24 distinct vertex
+labelings. At five, Frobenius preserves none of these 24-element sets
+individually. Thus a nonempty locus would have at least 48 geometric
+directions. Above a closed point of degree $d$ on the quotient by $S_4$,
+the labelings split into $24/e$ closed points of degree $de$, where
+$d\ge2$ and $e\in\{1,2,3,4\}$. In particular there would be at least
+six labeled arithmetic components. Computing the coordinate algebra of this
+finite reduced quotient is the remaining existence test. An upper bound of
+one on its dimension over $\mathbb F_5$ would prove it empty.
+[Orbit theorem](manuscript/03-complexity/collision-direction-orbits.tex)
+
+~~~sh
+python3 python/gct_collision_stabilizers.py
+python3 python/gct_collision_cubic_field.py
+python3 python/gct_collision_quartic_twist.py
+~~~
+
 ~~~sh
 python3 python/gct_collision_f25.py --verify-lines msolve
 python3 python/gct_collision_eliminant.py

@@ -790,6 +790,22 @@ incidence are written derivations. The proof of finiteness over the
 complex numbers uses the closed projective flag model of the earlier
 slice calculation. [Degrees on curves](https://stacks.math.columbia.edu/tag/0AYQ) · [Projective intersection](https://stacks.math.columbia.edu/tag/0B2R)
 
+The [unrestricted direction-orbit theorem](manuscript/03-complexity/collision-direction-orbits.tex)
+uses the fixed-face result to normalize a nonzero vertex sum.
+The [stabilizer checker](python/gct_collision_stabilizers.py) restricts
+the original pure permanent to the projective eigenspaces and checks
+their residue fields, stabilizers and polar sextic units. The
+[cubic-field checker](python/gct_collision_cubic_field.py) enumerates
+pure directions over $\mathbb F_{125}$ and excludes a geometric line
+on each eligible orbit. The [four-cycle checker](python/gct_collision_quartic_twist.py)
+enumerates the remaining twist over $\mathbb F_{625}$ using the
+existing [finite-field tables](python/gct_permanent_frobenius.py).
+Each geometric line exclusion uses the [polar sextic inverse](python/gct_collision_fiber_net.py).
+The cycle count above each quotient point is the written orbit calculation
+for a free $S_4$-set with commuting Frobenius. The passage from cycles
+to closed points uses the finite étale classification over a field.
+[Stacks, schemes étale over a point](https://stacks.math.columbia.edu/tag/03QR)
+
 The residual proposition uses irreducibility and multidegrees of the
 universal homogeneous resultant. On a transverse section its eight
 evaluation factors give the auxiliary square. Specialization in the

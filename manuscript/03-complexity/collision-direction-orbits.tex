@@ -1,0 +1,111 @@
+\begin{theorem}[Orbit decomposition of the remaining quadratic directions]
+\label{thm:unrestricted-direction-orbits}
+Let \(K\) be the reduced projective locus of pure corrected-kernel
+directions admitting a geometric common line in the net
+\(Q_2,Q_3,Q_4\). The action of \(S_4\) by vertex permutation
+on \(K\) is free over \(\overline{\mathbb F}_5\) and over
+\(\mathbb C\). In characteristic five let \(S=K/S_4\) and
+\(F=\operatorname{Frob}_5\) on geometric points. Then
+\[
+   S(\mathbb F_5)=\varnothing,\qquad
+   K(\mathbb F_{5^j})=\varnothing\quad (1\le j\le3).
+\]
+For each closed point of \(S\) of degree \(d\), the labeled fiber
+over that closed point has \(24/e\) closed points of degree \(de\),
+where \(d\ge2\) and \(e\in\{1,2,3,4\}\). In particular, if \(K\)
+is nonempty at five, it has at least 48 geometric points and at
+least six closed points over \(\mathbb F_5\).
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:fixed-face-quadratic-empty} and the pencil-base
+exclusion, all four vertex sums of a surviving direction are nonzero.
+Normalize \(m_0=1\). A nontrivial stabilizer contains an element of
+order two or three. If a permutation fixes a vertex, its projective
+eigenvalue must be one because the sum at that vertex is nonzero.
+It suffices to test the positive eigenspaces of \((01)\) and \((012)\),
+and both eigenspaces of \((01)(23)\).
+
+Use edge order \(01,02,03,12,13,23\) and put \(a=1-b-c\).
+Substituting the following edges in the three pure permanent
+equations gives the following residue degrees on \(m_0=1\).
+\[
+\begin{array}{ccll}
+ g&\text{eigenvalue}&\text{edges}&\text{closed-point degrees}\\ \hline
+ (01)&1&(a,b,c,b,c,h)&2,2,2,4,6,8\\
+ (01)(23)&1&(a,b,c,c,b,h)&4,4,8,8\\
+ (01)(23)&-1&(0,b,1-b,b-1,-b,0)&\varnothing\\
+ (012)&1&(b,b,1-2b,b,1-2b,1-2b)&\varnothing
+\end{array}
+\]
+In the first two rows the lexicographic bases express \(b,c\)
+as polynomials in a single parameter, respectively \(h+2c\) and \(h+c\).
+The eliminants are squarefree of degree 24. The last two ideals
+contain one. On each of the ten residue fields, evaluation of the
+three quotient quadrics gives a polar sextic with a verified inverse
+on its eight-point hyperplane section and no point at infinity.
+This excludes geometric common lines. Checking all 24 relabelings
+gives exactly the indicated order-two stabilizer at each pure point.
+Consequently the six transpositions and three double transpositions
+account for \(6\cdot24+3\cdot24=216\) distinct excluded pure
+directions, in 18 orbits. For any nonidentity \(g\), add the closed
+condition \(g[B]=[B]\) to the projective flag incidence over
+\(\mathbb Z_{(5)}\). Empty geometric special fiber gives empty
+generic fiber by properness. This proves the complex assertion.
+
+The quadratic-field calculation already excludes directions of
+degrees one and two at five. Over \(\mathbb F_{125}\), normalize
+\(e_{01}=1\) after relabeling. The pure quadratic is linear in
+\(e_{23}\). For each choice of the other four free edges, solve
+that equation, retaining all possibilities when both coefficients
+vanish, then test the pure cubic and quartic. Restoring all vertex
+relabelings and Frobenius conjugates gives 15,552 pure projective
+directions in 222 orbits. Of these, 14,952 directions in 213 orbits
+have all four vertex sums nonzero. Exact tests in the residue field
+give a polar sextic inverse for each of these 213 nets. The remaining
+directions lie on the excluded vertex-sum hyperplanes. In particular
+every surviving labeled direction has residue degree at least four.
+This also excludes complex quadratic directions defined over number
+fields of degree at most three. Indeed at any place above five such
+a direction specializes projectively to one of residue degree at most
+three. Properness of the flag incidence preserves existence of a
+geometric common line there.
+
+Suppose a geometric \(S_4\)-orbit were fixed by \(F\). Choose
+\([B]\) in it with \(F[B]=g[B]\) for some \(g\in S_4\). Then
+\([B]\) is rational over the extension of degree \(\operatorname{ord}(g)\).
+Orders one, two and three have just been excluded. For order four
+relabel \(g=(0123)\). For a representative with \(F(B)=\lambda gB\),
+choose \(c\) with \(c^4=\lambda^{-1}\), obtaining \(F(cB)=g(cB)\).
+The remaining scalar choices form \(\mathbb F_5^\times\).
+All such edge vectors are
+\[
+ (a,b,a^{125},a^5,b^5,a^{25}),\qquad
+     a\in\mathbb F_{625},\quad b\in\mathbb F_{25}.
+\]
+The two seed fields have total dimension six over \(\mathbb F_5\).
+Testing all \((5^6-1)/4=3906\) projective vectors gives 20 pure
+points in five vertex orbits. In all five the polar sextic again
+has a verified inverse. This proves \(S(\mathbb F_5)=\varnothing\).
+
+Finally take any orbit of \(d\) geometric quotient points under
+\(F\). On returning to the first quotient point, \(F^d\) acts on
+its 24 labelings and commutes with vertex permutations. After a
+choice of one labeling, it is right multiplication by some
+\(g\in S_4\). All its cycles have the same length
+\(e=\operatorname{ord}(g)\). Consequently Frobenius gives \(24/e\)
+cycles of length \(de\) above this closed quotient point. These
+cycles are the closed points of the reduced fiber
+\cite{stacksEtalePoint}. Since
+\(d\ge2\) and \(e\le4\), the asserted bounds follow.
+\end{proof}
+
+The unresolved existence test can now be posed on the finite reduced
+quotient \(S\). In particular, an upper bound of one on
+\(\dim_{\mathbb F_5}\Gamma(S,\mathcal O_S)\) would prove emptiness
+because every closed point has degree at least two. Equivalently, an upper
+bound of 47 on the number of geometric labeled directions would suffice.
+Any closed point of \(S\) would give actual geometric
+quadratic directions with the orbit decomposition above. Deciding
+whether those directions support a full level plane also requires
+the higher permanent coefficients.
