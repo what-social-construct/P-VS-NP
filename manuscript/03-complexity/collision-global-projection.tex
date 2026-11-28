@@ -1,0 +1,145 @@
+\begin{theorem}[Empty unrestricted quadratic collision quotient]
+\label{thm:global-quadratic-empty}
+For the symmetric order-four permanent at \(J_4\), no pure
+corrected-kernel direction over \(\overline{\mathbb F}_5\) admits a
+common projective line in its three quotient quadrics. The reduced
+direction quotient \(S\) over \(\mathbb F_5\) is empty. Its coordinate
+algebra is zero, its degree is zero and its support has zero Frobenius
+orbits. The same quadratic incidence is empty over \(\mathbb C\).
+Every symmetric constant-permanent three-plane through \(J_4\), if
+one exists over either field, has injective corrected-diagonal readout.
+\end{theorem}
+
+\begin{proof}
+Put \(k=\mathbb F_5\). Theorem~\ref{thm:total-zero-quadratic-empty}
+excludes the projective boundary \(a=0\). Write \(A\) for the pure
+quotient algebra on \(a=1\), free of rank six over \(k[b,c]\).
+Use \(g_2,g_3,g_4\) from Proposition~\ref{prop:global-quotient-sections}.
+Write \(h_2,e_2\) for the weight-400 sections from the squared
+vertex sums and the edge pairing, respectively. All five vanish on
+any geometric common line. Only \(g_2,g_3,g_4,h_2\) are needed for
+the projection.
+
+\emph{Projection to one parameter.}
+Set \(u=b+c\), substitute \(c=u-b\), and let \(M_f\) denote
+multiplication by \(f\) in the six-element basis of \(A\).
+The computed polynomial \(n=\det M_{g_2}\) is monic of degree
+1,102 in \(b\) over \(k[u]\). Before the substitution its
+weight-2,208 part is nonzero. Put \(L=A/(g_2)\); the adjugate
+identity shows that \(nL=0\). Thus \(L\) is a finite \(k[u]\)-module.
+At every geometric value of \(u\), the presentation by \(M_{g_2}\)
+over \(\bar k[b]\) has cokernel of dimension \(\deg_b n=1{,}102\)
+by Smith normal form. The same calculation holds at the generic
+point. A torsion summand over the principal ideal domain \(k[u]\)
+would increase the dimension at a geometric root of its annihilator.
+Consequently \(L\) is free of rank 1,102 over \(k[u]\).
+
+For \(j\in\{g_3,g_4,h_2\}\) the intrinsic norm
+\[
+                 R_j(u)=\det(m_j:L\longrightarrow L)
+\]
+belongs to \(k[u]\). A point on which \(g_2\) and \(j\) vanish
+projects to a zero of \(R_j\), including at ramified fibers. To
+compute this polynomial from six-by-six matrices, put
+\[
+ D_0=\operatorname{tr}(\operatorname{adj}M_{g_2}),\qquad
+ D_j=\operatorname{tr}((\operatorname{adj}M_{g_2})M_j).
+\]
+At \(u=1\), the verifier obtains
+\(\gcd(n,\partial_b n)=\gcd(n,D_0)=1\). Monicity preserves these
+generic coprimality conclusions over \(k(u)\). At each generic
+geometric root of \(n\), \(M_{g_2}\) has corank one. Its adjugate
+divided by its nonzero trace is a rank-one projector with kernel
+the image of \(M_{g_2}\). Since \(M_j\) commutes with this
+projector, its scalar on the one-dimensional cokernel is \(D_j/D_0\).
+Taking the product over the 1,102 simple roots gives
+\[
+    R_j\operatorname{Res}_b(n,D_0)=\operatorname{Res}_b(n,D_j).
+\]
+This is a polynomial identity over \(k[u]\). Only its evaluations
+with nonzero denominator are used to reconstruct \(R_j\).
+
+\emph{Degree before interpolation.}
+Let \(d\) be the weight of \(j\). The six-element basis filters
+\(A\) by weight. Put \(h_A(s)=\dim_k F_s A\), counting basis
+monomials of weight at most \(s\). Their generating series is
+\[
+ \sum_{s\ge0}h_A(s)t^s=
+ \frac{1+t^3+t^4+t^5+t^6+t^9}{(1-t)(1-t^2)(1-t^3)} .
+\]
+The pole at one has leading coefficient one in order three, and all
+other poles are simple. Consequently
+\(h_A(s)=s^2/2+\kappa s+O(1)\) for a constant \(\kappa\).
+Multiplication by \(g_2\) is injective on \(A\) since its determinant
+is nonzero over \(k[b,c]\). As \(g_2 F_{s-368}A\subset F_s A\),
+the induced filtration on \(L=A/(g_2)\) satisfies
+\[
+        h_L(s)\le h_A(s)-h_A(s-368)=368s+O(1).
+\]
+One nonzero resultant evaluation for each \(j\) establishes \(R_j\ne0\)
+independently of its interpolation. Thus \(m_j\) is injective on
+the free \(k[u]\)-module \(L\), and Smith normal form gives
+\(\ell=\dim_k L/(j)=\deg R_j\). For sufficiently large \(s\),
+\(F_s L\) maps onto \(L/(j)\); its kernel contains the subspace
+\(j F_{s-d}L\) of dimension \(h_L(s-d)\). Hence
+\(\ell\le h_L(s)-h_L(s-d)\). Summing at \(s=s_0+d,\ldots,s_0+qd\)
+gives \(q\ell\le h_L(s_0+qd)-h_L(s_0)\le368qd+O(1)\).
+Taking \(q\to\infty\) proves the a priori interpolation bound
+\(\deg R_j\le368d\).
+
+\emph{Exact elimination and the final fibers.}
+The verifier evaluates the resultant ratios at 20,000 distinct
+degree-eight Frobenius orbits over \(k\), with nonzero denominators.
+It uses the field defined by
+\(w^8+w^4+3w^2+4w+2=0\).
+One evaluation gives a residue modulo the degree-eight minimal
+polynomial of its argument. The pairwise coprime moduli give 160,000
+scalar conditions by the Chinese remainder theorem. This exceeds
+each of the proved degree bounds:
+\[
+\begin{array}{c|rrr}
+ j & g_3 & g_4 & h_2\\ \hline
+ 368d &138\,368&141\,312&147\,200\\
+ \deg R_j&138\,339&141\,300&147\,079
+\end{array}
+\]
+Exact polynomial division and Bézout identities give the monic gcd
+\[
+         \gcd(R_{g_3},R_{g_4},R_{h_2})=(u+2)^4(u+3)^4 .
+\]
+Thus only \(u=2,3\) can occur, even over the algebraic closure.
+To lift these two values, specialize the original norms
+\(N_i=\det M_{g_i}\) at \(c=u-b\). The monic gcd of the three
+in \(k[b]\) is \((b-1)^2(b-2)^2\) at \(u=2\) and \(b^4\) at
+\(u=3\). This leaves exactly three base pairs. For each, the table
+gives the dimension of the six-dimensional pure fiber algebra
+modulo the indicated sections. It is computed by subtracting from
+six the rank of their concatenated multiplication matrices.
+\[
+\begin{array}{c|rrr}
+  (b,c)&(g_2,g_3,g_4)&\text{also }h_2&\text{also }h_2,e_2\\ \hline
+ (1,1)&1&1&0\\
+ (2,0)&1&0&0\\
+ (0,3)&2&2&0
+\end{array}
+\]
+Rank six means that the ideal contains one in the entire fiber
+algebra. Independently, the primary quotient dimensions in the
+first column bound the residue degrees there by two, and
+Proposition~\ref{prop:global-quadratic-quotient-field} excludes all
+such points of the common-line quotient. The final rank calculation
+excludes all geometric points directly and proves that
+\(S\) is empty. In particular the five-coordinate image of
+Proposition~\ref{prop:global-quotient-image} has eliminant
+\(P(t,z)=1\); the unrestricted companion chart has unit ideal.
+
+For specialization use the closed incidence of a kernel line in a
+three-space satisfying the pure, polar and quadratic companion
+equations, in the relative projective flag variety over
+\(\mathbb Z_{(5)}\). Its image in the base is closed. Since its
+geometric special fiber is empty, so is its generic fiber and hence
+its complex fiber. A corrected-kernel vector in a level three-plane
+would put the plane's two remaining directions on a common projective
+line in the polar quotient. The exclusion proves injectivity. Existence
+of a three-plane on the injective branch remains open.
+\end{proof}

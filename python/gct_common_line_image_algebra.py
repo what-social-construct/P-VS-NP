@@ -245,12 +245,19 @@ def check_image(evaluations, emit_norms=None):
     assert all(f.gcd(g) == one for f, g in combinations(norms, 2))
     print("The three norms have degrees 1344, 1372, 1406 and each pair has gcd one.")
     if emit_norms is not None:
-        gcd, a, b = norms[0].xgcd(norms[1])
-        assert gcd == one and a*norms[0] + b*norms[1] == one
+        export_bezout(norms, emit_norms)
+
+
+def export_bezout(norms, path=None):
+    """Check a two-norm Bézout identity and optionally export ascending coefficients."""
+    gcd, a, b = norms[0].xgcd(norms[1])
+    one = nmod_poly([1], 5)
+    assert gcd == one and a*norms[0]+b*norms[1] == one
+    if path is not None:
         polynomials = dict(zip(("norm_G2", "norm_G3", "norm_G4"), norms))
         polynomials.update(bezout_G2=a, bezout_G3=b)
         coefficients = {name: list(map(int, f.coeffs())) for name, f in polynomials.items()}
-        Path(emit_norms).write_text(json.dumps(coefficients) + "\n", encoding="utf-8")
+        Path(path).write_text(json.dumps(coefficients) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

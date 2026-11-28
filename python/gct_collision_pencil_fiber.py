@@ -22,15 +22,21 @@ def incident(column, vertex):
     return sum(column[edge] for edge in OFF_DIAGONAL if vertex in edge)
 
 
-def chart_system(pivots, *, exceptional=False):
+def chart_system(pivots, *, exceptional=False, global_base=False):
     """Use one echelon row for boundary tests or two rows for the surviving chart."""
     free = [(i, j) for i, pivot in enumerate(pivots)
             for j in range(pivot + 1, len(SLOTS)) if j not in pivots]
-    names = tuple(f"x{i}{j}" for i, j in free) + ("a", "b", "c", "d")
+    base_names = ("a", "b", "c", "d", "e") if global_base else ("a", "b", "c", "d")
+    names = tuple(f"x{i}{j}" for i, j in free) + base_names
     algebra, *variables = ring(names, sp.GF(5), "grevlex")
-    a, b, c, d = variables[-4:]
-    kernel = kernel_from_edges(face_edges(a, b, c, d))
-    values = dict(zip(free, variables[:-4]))
+    base = variables[len(free):]
+    if global_base:
+        a, b, c, d, e = base
+        edges = (a, b, 1-d-e, c, d, e)  # Only m3(B)=1 is imposed.
+    else:
+        edges = face_edges(*base)
+    kernel = kernel_from_edges(edges)
+    values = dict(zip(free, variables[:len(free)]))
     columns = [kernel]
     for i, pivot in enumerate(pivots):
         entries = {slot: values.get((i, j), algebra(int(j == pivot)))

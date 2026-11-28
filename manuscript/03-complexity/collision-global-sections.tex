@@ -1,0 +1,135 @@
+\begin{proposition}[Five global equations on the pure quotient]
+\label{prop:global-quotient-sections}
+On the normalized chart \(a=1\), let \(\mathcal A\) be the rank-six
+pure quotient algebra of Proposition~\ref{prop:pure-quotient-free}.
+There are five explicitly recoverable elements \(g_2,g_3,g_4,h_2,e_2\)
+of \(\mathcal A\) whose joint zero scheme contains the reduced
+quadratic direction quotient \(S\). In the basis
+\(1,m,M,o,m^2,Mo\), their coefficient polynomials in \(b,c\) have
+weighted degree at most \(d-w\), where \(w\) is the weight of
+the basis element and the five values of \(d\) are respectively
+\(368,376,384,400,400\).
+\end{proposition}
+
+\begin{proof}
+Write \(T(X)\) for the sum of the six edges of \(X\), and \(m_v(X)\)
+for the sum of the three incident to \(v\). On the tangent
+entry-sum hyperplane the corrected diagonal is
+\[
+       z_v(X)=X_{vv}+2m_v(X)-T(X)/2 .
+\]
+In particular \(z_v(B)=0\) at a corrected-kernel direction.
+On the labeled projective pure surface, use three covectors
+on the polar quotient, with the following coefficient twists in \(B\):
+\[
+\begin{aligned}
+   H_B(X) &= \sum_v m_v(B)z_v(X),\\
+   H'_B(X) &= \sum_v m_v(B)^2z_v(X),\\
+   H''_B(X) &= T(B)\sum_{i<j}B_{ij}X_{ij}
+                  -\left(\sum_{i<j}B_{ij}^2\right)T(X).
+\end{aligned}
+\]
+Each kills \(B\) and is invariant under simultaneous relabeling.
+Their degrees in \(B\) are \(1,2,2\), respectively. The full-rank
+polar calculation of Proposition~\ref{prop:kernel-curve} gives a
+rank-five quotient bundle \(W\) on the entire labeled surface,
+with \(\det W^*=\det(V^*)\otimes\mathcal O(5)\) for the ambient
+tangent space \(V\). Form the divided cofactor resultants
+\(G_i(H_B)\) of Theorem~\ref{thm:fixed-face-quadratic-empty},
+and also form \(G_2(H'_B),G_2(H''_B)\). Their universal
+construction gives regular sections vanishing on the common-line
+incidence for every specialization, even when the chosen
+hyperplane fails to cut out eight simple points. The degree in
+the hyperplane coefficients is \(48-2\cdot8=32\) after division
+by \(B_D^2\). Thus a covector of degree \(p\) gives a section
+of degree \(336+8(i-2)+32p\). The determinant character has
+even exponent 48, so all five sections are invariant.
+
+The labeled pure surface is a projective complete intersection by
+the regular-sequence argument of Proposition~\ref{prop:pure-quotient-free}.
+Its homogeneous coordinate algebra therefore represents the global
+sections of its twisting sheaves in these degrees, by the Koszul
+resolution. The invariant sections belong to the graded free module
+of that proposition. For a section of degree \(d\), divide by
+\(a^d\) on the affine chart to obtain \(g_i,h_2,e_2\), respectively.
+Every coefficient monomial \(b^p c^j\) on a basis element of
+weight \(w\in\{0,3,4,5,6,9\}\) satisfies \(2p+3j+w\le d\).
+The graded representation holds before this normalization, including
+at \(a=0\). Theorem~\ref{thm:total-zero-quadratic-empty} uses a
+separate degree-zero covector there to exclude every common line.
+
+The computation uses the field \(K=\mathbb F_5[\xi]/(\xi^7+3\xi+3)\).
+At 24,005 supplied labeled points, write the three opposite-edge
+means as \(r,s,1-r-s\) and the three half-differences as \(x,y,z\).
+This gives \(a=1\) and \(T(B)=2\). For each point the evaluator
+reconstructs \(B\), the polars of the permanent and their quotient
+net. The three polar rows annihilate \(B\), which verifies
+the three pure equations by homogeneity since \(2,3,4\) are units.
+For each chosen hyperplane the evaluator finds two auxiliary
+covectors and computes in two adapted frames. It checks agreement
+of the divided resultants by the determinant formula of
+Theorem~\ref{thm:fixed-face-quadratic-empty}. In particular
+\(H''_B\) uses the coefficient \(T(B)=2\) in this normalization.
+
+The points lie above 30 values of \(b\) in distinct degree-seven
+Frobenius orbits. For fixed \(b\), the columns are the six basis
+elements times the powers \(c^j\) with \(3j+w\le384\). The evaluator
+computes \(b,c,m,M,o\) from the edges. The column rank and the rank
+after adjoining all three resultant-value columns are both 764
+over \(K\) on each of the 30 slices. This determines the
+coefficient of every power of \(c\) on that slice. Each recovered
+coefficient is the value of a polynomial in \(b\) over
+\(\mathbb F_5\) of degree at most 192. Expanding these values in
+the seven-element power basis gives 210 ground-field equations per
+coefficient. The matrix on \(1,b,\ldots,b^{192}\), before and
+after adjoining all coefficient values, has rank 193. The recovered
+polynomials also satisfy each individual bound \(2p+3j+w\le d_i\).
+For \(h_2,e_2\) the same fixture gives 795 independent columns
+per slice at weight 400. Adjoining each new column of section
+values preserves this rank. For each section the outer matrix
+on \(1,b,\ldots,b^{200}\) and its augmentation both have rank
+201, and every coefficient satisfies \(2p+3j+w\le400\).
+These ranks identify the five sections throughout the free algebra,
+including fibers outside the samples.
+\end{proof}
+
+Writing \(N_i=\det(m_{g_i}:\mathcal A\to\mathcal A)\) gives necessary
+equations on the \((b,c)\)-plane. Evaluation at a pure point is a
+nonzero row vector on the six basis elements, since the first is one.
+If \(g_i\) vanishes there, this row annihilates the specialized
+multiplication matrix. All three \(N_i\) therefore vanish on the
+projection of \(S\). Distinct points in a single pure fiber can
+account for different vanishing determinants. At a specified
+\((b,c)\), a joint test keeps all three sections in the same
+six-dimensional fiber algebra.
+
+To compute their determinants, set \(b=x\) and \(c=x^{1153}\) in
+the multiplication matrices and use fraction-free elimination in
+\(k[x]\). Each term of \(N_i\) has weight at most \(6d_i\), since the
+weights of the input and output basis elements cancel in a determinant
+term. Thus the exponent of \(b\) in the final result is at most
+\(6\cdot384/2=1152\). The quotient and remainder of each exponent
+of \(x\) on division by \(1153\) recover the exponents of \(c,b\).
+Elimination intermediates may have collisions under substitution.
+The determinant commutes with substitution, and the weight bound
+ensures unique recovery of its coefficients. The resulting degrees are
+\[
+\begin{array}{c|ccc}
+ & N_2 & N_3 & N_4\\ \hline
+ (\deg_b,\deg_c)&(1100,732)&(1123,745)&(1147,768)\\
+ \#\text{ nonzero coefficients}&325701&340342&354739 .
+\end{array}
+\]
+The coefficients of \(N_2\) in \(c\) have unit content in \(k[b]\).
+At \(b=3\) all three retain their \(c\)-degrees, and the
+specialization of \(N_2\) is coprime to each of the other two.
+Consequently \(\gcd(N_2,N_3)=\gcd(N_2,N_4)=1\) on the full plane.
+
+The same substitution computes
+\(\operatorname{tr}(\operatorname{adj}(m_{g_2})D)\) as the coefficient
+of \(\varepsilon\) in \(\det(m_{g_2}+\varepsilon D)\) modulo
+\(\varepsilon^2\). The highest weight required is
+\(5\cdot368+400=2240\). After the change \(c=u-b\), the norm \(N_2\)
+is monic of degree \(1102\) in \(b\). At \(u=1\) it is squarefree
+and coprime to the trace for \(D=I\). These properties therefore
+hold over \(k(u)\).

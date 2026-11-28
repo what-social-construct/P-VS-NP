@@ -55,7 +55,7 @@ def stabilized_directions():
         basis = sp.groebner(coefficients, *algebra.symbols, modulus=5, order="grevlex").fglm("lex")
         parameter = algebra.symbols[-1]
         eliminant = sp.Poly(basis[-1], parameter, modulus=5)
-        assert eliminant.degree() == 24 and eliminant.gcd(eliminant.diff()).is_one
+        assert eliminant.degree() == 24 and eliminant.gcd(eliminant.diff()).degree() == 0
         points = shape_points(basis)
         assert points is not None and sorted(field.rank for field, _ in points) == degrees
         for field, values in points:

@@ -1,0 +1,156 @@
+\begin{proposition}[Five equations for the finite quotient image]
+\label{prop:global-quotient-image}
+Let \(J\) be the ideal of the single companion chart in
+Proposition~\ref{prop:all-direction-chart}, and set
+\(R=\mathbb F_5[B,X,Y]/J\) in its 17 affine variables.
+Evaluate \(a,b,c,m,o,M\) as in
+Proposition~\ref{prop:five-coordinate-pure-quotient}. With
+\[
+       (h_0,h_1,h_2,h_3,h_4)=
+       (b/a^2,\ c/a^3,\ m/a^3,\ o/a^5,\ M/a^4),
+\]
+the coordinate algebra of the finite reduced quotient \(S\) is
+the subalgebra \(\mathbb F_5[h_0,h_1,h_2,h_3,h_4]\) of \(R_{\rm red}\).
+\end{proposition}
+
+\begin{proof}
+The total edge sum is \(2a\). By Theorem~\ref{thm:total-zero-quadratic-empty},
+\(a\) has no geometric zero on the companion chart. Thus \(a\) is
+a unit in \(R\) by the Nullstellensatz. Each actual projective
+direction has a unique representative with \(a=1\). In this scale
+the five displayed values specify \(b,c,m,o,M\), and the formulas of
+Proposition~\ref{prop:five-coordinate-pure-quotient} recover the
+other coefficients. Thus the five values separate exactly the
+vertex orbits of geometric pure directions on this chart.
+Every geometric point of \(S\) has a lift to \(\operatorname{Spec}R\)
+after relabeling, including when several common lines lie over the same
+direction. Conversely every chart point gives a direction in \(S\).
+Hence the five functions identify the geometric points of \(S\)
+with their finite image in affine five-space. Finite reduced
+algebras over the perfect field \(\mathbb F_5\) are determined by
+their geometric points with Frobenius action \cite{stacksEtalePoint}.
+The image subalgebra in \(R_{\rm red}\) is therefore the coordinate
+algebra of \(S\).
+\end{proof}
+
+Here are two explicit presentations for elimination. Write
+\((v_j)=(b,c,m,o,M)\) and \((w_j)=(2,3,3,5,4)\). Add five output
+variables \(H_j\) and five equations \(a^{w_j}H_j-v_j=0\) to \(J\).
+Eliminating the 17 chart variables from these 23 equations in 22
+variables and taking the radical gives the defining ideal of \(S\).
+
+To compute the dimension alone, use two output variables \(t,z\)
+and the single equation
+\[
+       a^5 z=\sum_{j=0}^4 a^{5-w_j}v_jt^j .
+\]
+This gives 19 equations in 19 variables. Over \(\mathbb F_5(t)\)
+the radical elimination ideal has the monic generator
+\[
+  P(t,z)=\prod_{s\in S(\overline{\mathbb F}_5)}
+                    \left(z-\sum_{j=0}^4 h_j(s)t^j\right).
+\]
+Two distinct quotient points have different coordinate tuples,
+and hence different polynomials in the indeterminate \(t\). The
+factors are distinct, and Frobenius permutes them, so
+\(\deg_z P=\dim_{\mathbb F_5}\Gamma(S,\mathcal O_S)\). The empty
+product is one. On the separate pure stabilizer control, these
+coordinates give 18 distinct linear factors with Frobenius orbit
+degrees \(1,2,2,2,3,4,4\) before imposing the line equations.
+Theorem~\ref{thm:global-quadratic-empty} gives the empty product
+\(P=1\) on the unrestricted common-line quotient.
+
+\begin{proposition}[An absolute bound for the geometric quotient]
+\label{prop:global-quotient-degree-bound}
+Over \(\mathbb F_5\) the reduced quotient has degree at most
+\(368\cdot376=138\,368\).
+\end{proposition}
+\begin{proof}
+Let \(T\) denote the sum of the six edges, also viewed as a linear
+form on the ambient tangent space. The three pure equations define
+a complete-intersection surface \(Y\subset\mathbb P^5\) of degree
+24. Indeed, their section at \(T=0\) is the projective curve of
+Theorem~\ref{thm:total-zero-quadratic-empty}; cutting by one
+hyperplane can lower dimension by at most one. The three equations
+therefore have height three, and none of the surface components lies
+in that hyperplane. The full-rank polar kernel gives the rank-five
+bundle \(W\) on the pure surface as in Proposition~\ref{prop:kernel-curve}.
+
+For each ambient coordinate functional \(\ell\), use the moving
+covector \(H_\ell=T(B)\ell-\ell(B)T\), which kills \(B\) identically.
+The divided polar resultants \(G_2(H_\ell),G_3(H_\ell)\) are global
+sections on \(Y\) and vanish on every common-line direction.
+Each is homogeneous of degree \(48-2\cdot8=32\) in its hyperplane
+covector by Proposition~\ref{prop:common-line-residual}. The extra
+twist of \(H_\ell\) increases their degrees to \(336+32=368\)
+and \(344+32=376\). The construction is independent of the auxiliary
+covector \(D\) by universal division, so it also applies locally
+where a chosen auxiliary frame degenerates.
+
+On \(T=0\) these sections are \(\ell(B)^{32}G_i(T)\). At least
+one \(\ell(B)\) is nonzero. The coprime norms in
+Theorem~\ref{thm:total-zero-quadratic-empty} exclude any common zero
+of \(G_2(T),G_3(T)\) on the entire boundary. Moreover \(G_2(T)\)
+alone has a finite zero set there. On each of the three opposite-pair
+charts its zeros lie over the roots of a nonzero univariate norm,
+and each fiber is finite by the rank-six presentation and the finite
+sign cover. Hence the degree-368 sections do not all vanish
+identically on any surface component, since every component meets
+the boundary in a curve.
+
+Form a linear system of degree 376 from the degree-376 sections and
+all degree-eight monomial multiples of the degree-368 sections.
+Its base locus misses \(T=0\) and is projective, so it is finite.
+Over the algebraic closure choose a degree-368 member avoiding the
+surface components, then a member of this degree-376 system avoiding
+all components of the resulting curve. Their zero-dimensional
+intersection on \(Y\) has length \(24\cdot368\cdot376\) by Bézout.
+It contains the geometric labeled direction set. Dividing by the
+24 distinct labelings of each quotient point gives the bound.
+\end{proof}
+
+\begin{proposition}[The quadratic extension of the quotient]
+\label{prop:global-quadratic-quotient-field}
+The unrestricted reduced common-line quotient has
+\(S(\mathbb F_{25})=\varnothing\). Thus every closed quotient point
+has degree at least three. A nonempty \(S\) requires at least 72
+geometric labeled directions. In particular, an upper bound of two
+on \(\deg_z P\) would prove \(S\) empty.
+\end{proposition}
+
+\begin{proof}
+Use \(q=25\) and take a representative \(g\) of each conjugacy class
+of \(S_4\). A point fixed projectively by Frobenius followed by inverse
+relabeling has a lift satisfying \(F_q B=gB\). For \(F_q B=\lambda gB\)
+choose a scalar \(c\) with \(c^{q-1}=\lambda^{-1}\). The lifts of a
+given projective point then differ by \(\mathbb F_q^\times\).
+An edge cycle of length \(j\) contributes a seed in \(\mathbb F_{q^j}\).
+The six edges give a six-dimensional space over \(\mathbb F_q\), hence
+\((25^6-1)/24=10\,172\,526\) projective vectors per twist.
+The pure quadratic, cubic and quartic are evaluated on this space.
+Checking the retained edges in the original equations gives the counts
+below. The last column counts vertex relabeling classes within each
+list on which \(M\ne0\).
+\[
+\begin{array}{c|r|r|r|r}
+g&\text{class size}&\text{pure}& M\ne0&\text{nets tested}\\ \hline
+1&1&964&828&36\\
+(01)&6&586&538&137\\
+(01)(23)&3&624&624&79\\
+(012)&8&658&642&214\\
+(0123)&6&672&672&168
+\end{array}
+\]
+For each of the 634 tests, the polar sextic on a hyperplane section
+has a verified inverse, and its boundary has no geometric point.
+These certificates exclude a common line over every extension.
+
+For any \(F_q\)-stable geometric vertex orbit, the number of pairs
+\((g,[B])\) in it satisfying \(F_q[B]=g[B]\) is 24 by
+orbit--stabilizer. Summing the eligible column with the class sizes
+and dividing by 24 therefore counts 629 rational pure quotient
+points, in agreement with the invariant equations. Every such point
+has an empty common-line fiber. Since \(S(\mathbb F_{25})\) contains
+the points of degrees one and two, the result follows from the
+24 labelings per geometric quotient point.
+\end{proof}

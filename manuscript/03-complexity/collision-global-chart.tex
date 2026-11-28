@@ -1,0 +1,77 @@
+\begin{proposition}[One affine chart covers the global direction image up to relabeling]
+\label{prop:all-direction-chart}
+In characteristic five, every geometric quadratic common line through
+a pure corrected-kernel direction admits the following frame after
+permuting the four vertices. Normalize \(m_3(B)=1\). In the tangent
+three-space \(L\) above the common line, the two vectors \(X,Y\) in
+\(\ker m_3\) have edge entries
+\[
+       (X_{01},X_{02})=(1,0),\qquad (Y_{01},Y_{02})=(0,1).
+\]
+In this frame there are five base coordinates and twelve companion
+coordinates. The eighteen coefficients of
+\(\operatorname{per}(J_4+sB+tX+uY)-\operatorname{per}(J_4)\) of
+total degree at least two and of \((t,u)\)-degree at most two define
+an affine scheme \(A\). Projecting \(A\) to its base coordinates and
+taking vertex orbits gives exactly the geometric support of the finite
+quotient \(S\) of Theorem~\ref{thm:unrestricted-direction-orbits}.
+In particular, \(S\) is empty if and only if this single ideal
+contains one.
+\end{proposition}
+\begin{proof}
+Every \(m_r(B)\) is nonzero by the fixed-face and pencil-base
+exclusions. Write \(U_r=L\cap\ker m_r\), a two-dimensional complement
+of \(\langle B\rangle\) in \(L\). For \(r=3\) use
+\[
+  B_{\rm edges}=(a,b,1-d-e,c,d,e)
+\]
+and coordinates \(01,02,12,13,23,11,22,33\) for a vector in
+\(\ker m_3\). Its \(03\) entry is minus its \(13\) and \(23\) entries
+summed, and the total tangent entry sum fixes its \(00\) entry.
+There is no nonzero vector in \(U_3\) whose first four coordinates
+vanish. To check this, normalize its first nonzero coordinate to one
+in each of the four remaining positions. For that vector \(X\),
+impose the coefficients of tangent degree at most two in
+\(\operatorname{per}(J_4+sB+tX)-\operatorname{per}(J_4)\).
+Keeping all five base coordinates free, the four reduced
+Gr\"obner bases over \(\mathbb F_5\) are each \([1]\).
+By permutation, a nonzero element of \(U_r\) vanishing on the three
+edges opposite \(r\) has all three edges incident to \(r\) nonzero.
+
+If the projection of some \(U_r\) to the three opposite edges has
+rank two, a permutation takes two independent edges to \(01,02\)
+and \(r\) to \(3\). The displayed frame in the statement follows.
+Otherwise for each \(r\) choose a nonzero \(X_r\in U_r\) vanishing
+on its opposite triangle. Its edge support is the entire star at
+\(r\), and its total edge sum is \(m_r(X_r)=0\). Any three of
+the \(X_r\) are independent. Indeed, in a relation among three,
+the edge joining each chosen vertex to the fourth isolates its
+coefficient. Thus three such vectors span \(L\), so the total
+edge sum of \(B\) is also zero.
+
+In this exceptional case keep \(m_3(B)=1\) and scale the shared
+edge of \(X_0,X_1\) to \(1,-1\), respectively. In edge order
+\(01,02,03,12,13,23\) the three rows now have the shape
+\[
+\begin{aligned}
+ B   &=(p,q,1-h-k,-1-p-q,h,k),\\
+ X_0 &=(1,b,-1-b,0,0,0),\\
+ X_1 &=(-1,0,0,c,1-c,0).
+\end{aligned}
+\]
+Restore the corrected-kernel diagonal of \(B\), and allow the
+\(11,22,33\) entries of each companion to vary freely. The six
+edge parameters and six diagonal parameters give twelve variables.
+The same eighteen pure, polar and quadratic coefficients for these
+three rows have reduced Gr\"obner basis \([1]\). This excludes the
+exception over every extension and proves the frame assertion.
+
+Conversely, a geometric point of the stated chart has independent
+companions modulo \(B\) by the normalization and their identity minor.
+The three pure coefficients put \(B\) on the pure locus, the six
+linear polars put \(X,Y\) in its polar kernel, and the nine quadratic
+coefficients make their span common isotropic. This gives the required
+quadratic common line. Taking the image on geometric points and then
+vertex orbits proves the support equality. The equivalence with the
+unit ideal follows from the Nullstellensatz.
+\end{proof}

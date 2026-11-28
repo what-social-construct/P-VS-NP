@@ -1,0 +1,110 @@
+\begin{theorem}[Exclusion on the total-edge-sum hyperplane]
+\label{thm:total-zero-quadratic-empty}
+Let \(T(B)=\sum_{i<j}B_{ij}\). No pure corrected-kernel direction
+with \(T(B)=0\) admits a geometric quadratic common line in
+characteristic five. The same exclusion holds over \(\mathbb C\).
+Consequently every point of the remaining projective direction
+image has a unique vertex-invariant normalization \(T(B)=1\).
+\end{theorem}
+
+\begin{proof}
+On \(T=0\) take the three opposite-edge means \(r,s,t=-r-s\).
+Write the six edges in their usual order as
+\[
+              (r+x,s+y,t+z,t-z,s-y,r-x).
+\]
+For the Klein four group of even sign changes on \(x,y,z\), put
+\(X=x^2,\ Y=y^2,\ Z=z^2,\ W=xyz\). As in
+Proposition~\ref{prop:five-coordinate-pure-quotient}, the invariant
+ring has the one relation \(W^2=XYZ\). The pure permanent equations
+are themselves invariant, so averaging gives the invariant ring of
+the pure locus by imposing these same equations. The quadratic and
+cubic coefficients eliminate \(Z,W\) in order, giving
+\[
+\begin{aligned}
+ Z&=r^2+rs+s^2-X-Y,\\
+ W&=2(r^3+r^2s+rs^2+s^3)+(r-2s)X+(s-2r)Y .
+\end{aligned}
+\]
+Let \(P\) be the remaining quartic coefficient after this substitution
+and \(L=W^2-XYZ\). Regard \(r,s\) as coefficients and order monomials
+in \(X,Y\) first by total degree and then by the exponent of \(Y\).
+Direct expansion of the permanent gives \(Y^2+XY+X^2\) for the
+top part of \(P\) and \(X^3\) for the top part of \(XP-L\).
+The two leading monomials \(Y^2,X^3\) are monic and coprime. The
+division algorithm therefore gives the graded invariant ring a free
+basis over \(k[r,s]\), for \(k=\mathbb F_5\), consisting of
+\[
+                X^iY^j,\qquad 0\le i<3,\quad 0\le j<2 .
+\]
+Their weights are \(2i+2j\). In particular, setting \(r=s=0\)
+leaves a finite-dimensional graded algebra, so \(X,Y,Z,W\)
+vanish at each geometric point of that fiber. This would give
+the zero edge vector. Every projective pure direction thus admits
+\(r=1\) after relabeling and scaling.
+
+Let \(C_T\subset\mathbb P^4\) be the projective labeled pure locus in
+this hyperplane. Its affine cone is integral over its invariant
+subring because the group is finite. Hence its homogeneous coordinate
+ring has dimension two. Its three defining forms have height three
+in \(k[r,s,x,y,z]\) and form a regular sequence. The ring is
+Cohen--Macaulay of depth two at the irrelevant ideal. In particular
+every section of \(\mathcal O_{C_T}(d)\) for \(d\ge0\) is represented
+by a homogeneous class of degree \(d\). Equivalently, this follows
+by sheafifying the Koszul resolution and using vanishing of the
+intermediate cohomology of line bundles on \(\mathbb P^4\).
+
+In the rank-five polar quotient use the constant linear form
+\(H=T\), which annihilates the kernel direction everywhere on \(C_T\).
+Form the three divided cofactor resultants \(G_i\) as in
+Theorem~\ref{thm:fixed-face-quadratic-empty}. The universal identity
+of Proposition~\ref{prop:common-line-residual} makes each \(G_i\)
+independent of the auxiliary covector \(D\) and zero on every
+common line, including where a particular choice of \(D\) degenerates.
+The three polar rows have the same degrees \(1,2,3\) on \(C_T\)
+and full rank by the pure-locus calculation in
+Proposition~\ref{prop:kernel-curve}. Thus the quotient determinant
+has the same twist \(\det(W^*)\simeq\det(V^*)\otimes
+\mathcal O_{C_T}(5)\) as in that cofactor
+calculation. Since \(H\) has degree zero in \(B\), the divided
+resultants have degrees \(d_i=336+8(i-2)\), for \(i=2,3,4\).
+Their determinant character has even exponent 48 and \(H\) is
+vertex invariant. The sections therefore belong to the invariant
+graded ring just computed. On \(r=1\), \(G_i/r^{d_i}\) has an
+expression in \(s^kX^\alpha Y^\beta\) with
+\(k+2\alpha+2\beta\le d_i\).
+
+The evaluation uses 464 supplied split points on \(r=1\) over
+\(k[\theta]/(\theta^7+3\theta+3)\), with coefficients stored
+constant term first in base five. At each point the checker
+substitutes \(s,x,y,z\) in the pure equations. It computes the
+three cofactor values from the permanent by the length-eight
+determinant formula of Theorem~\ref{thm:fixed-face-quadratic-empty}.
+An auxiliary covector can be chosen separately at each sample as
+\(D(V')=V'_j-B_j r(V')\), where \(j\) is a tangent-coordinate slot.
+This kills \(B\) and leaves the divided resultant independent of
+the chosen slot.
+
+For \(i<3,\ j<2,\ k+2i+2j\le352\), the evaluation matrix on the
+monomials \(s^kX^iY^j\) has 2,100 columns. Expanding each value
+over \(k\) gives \(464\cdot7\) scalar rows. The computed rank is
+2,100, and adjoining the three value columns preserves that rank.
+Each recovered column satisfies its individual weight bound
+\(336,344,352\). The true sections belong to the indicated space,
+so injectivity of this exact evaluation proves equality throughout
+the chart, including fibers with multiplicity.
+
+Finally, in the six-element basis over \(k[s]\), reduce all products
+and compute the three multiplication determinants \(N_i\).
+Their degrees are \(2014,2064,2112\), respectively, and
+\(\gcd(N_2,N_3)=1\) over \(k\). At a common line all three sections
+would vanish. Evaluation of the basis,
+whose first element is one, would give a nonzero left null vector
+of each multiplication matrix. The two coprime determinants exclude
+such a direction over every extension. The chart covers the
+hyperplane up to relabeling, so the incidence there is empty.
+Adding \(T(B)=0\) to the projective flag incidence over
+\(\mathbb Z_{(5)}\) and applying properness gives the complex
+assertion. The total edge sum is invariant under \(S_4\), proving
+the normalization statement.
+\end{proof}

@@ -15,16 +15,16 @@ from gct_collision_quadrics import quotient_forms_at
 from gct_permanent_frobenius import extension_tables
 
 
-def coefficients_by_last_variable(polynomial):
+def coefficients_by_last_variable(polynomial, encode=lambda value: int(value) % 5):
     """Group a sparse polynomial by its last variable for recursive Horner evaluation."""
     if not polynomial:
         return 0
     if () in polynomial:
-        return int(polynomial[()]) % 5
+        return encode(polynomial[()])
     coefficients = [{} for _ in range(1 + max(m[-1] for m in polynomial))]
     for m, coefficient in polynomial.items():
         coefficients[m[-1]][m[:-1]] = coefficient
-    return tuple(coefficients_by_last_variable(c) for c in coefficients)
+    return tuple(coefficients_by_last_variable(c, encode) for c in coefficients)
 
 
 def horner(polynomial, coordinates, add, multiply):

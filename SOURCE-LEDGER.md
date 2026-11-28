@@ -806,6 +806,73 @@ for a free $S_4$-set with commuting Frobenius. The passage from cycles
 to closed points uses the finite étale classification over a field.
 [Stacks, schemes étale over a point](https://stacks.math.columbia.edu/tag/03QR)
 
+The [global chart](manuscript/03-complexity/collision-global-chart.tex)
+uses the original permanent and the previous vertex-sum exclusion.
+Its [generator](python/gct_collision_global_chart.py) replays four
+one-companion boundary ideals and one two-star boundary ideal with
+msolve 0.11.0. All five reduced bases are `[1]`. The SHA-256 of the
+unrestricted 17-variable input emitted by `--emit` is
+`a5a35d69e6fef76520bad27b140038af4f8b5d5dba684e929cc9d4f53834862a`.
+The [pure quotient calculation](manuscript/03-complexity/collision-quotient-coordinates.tex)
+uses the even sign changes on opposite-edge differences and the
+permutations of the three pairs. The [coordinate checker](python/gct_collision_quotient_coordinates.py)
+checks the formulas against the permanent, computes the reductions
+in the graded algebra, and counts rational weighted orbits.
+
+The [total-edge-sum calculation](manuscript/03-complexity/collision-total-zero.tex)
+uses [464 input rows](python/data/common_line_total_zero_f5_7.txt)
+with SHA-256 `e54d3a4c3d23fe8f2abd67d9f139bc37177fb475cffd4615f2bf74a97a4725cc`.
+Each row encodes the normalized opposite-pair sum and three half-differences
+in the degree-seven field used on the vertex face. The
+[evaluator](gct_common_line_resultants.cpp) checks the four sign labelings
+and two frames per labeling. The [algebra checker](python/gct_collision_total_zero.py)
+verifies the pure equations, normal forms, weighted interpolation,
+three norm determinants and a Bézout identity for the first two.
+The lifting of global sections to the graded ring and the passage
+to characteristic zero are written arguments.
+
+The [quotient image calculation](manuscript/03-complexity/collision-quotient-image.tex)
+normalizes half the total edge sum to one. The
+[graph generator](python/gct_collision_quotient_image.py) emits the
+five-output and degree graphs with respective SHA-256 values
+`aa8ec7a04b850a9501f0c3885b29faedfa2b7db1e23cd275864eb5347eac1904`
+and `e5219e5e730f0d97552ab2a5059f5921d100d320cfcdd717a4410406563a95ea`.
+On the pure stabilizer control it checks the 18 distinct projection
+factors and their Frobenius periods. The bound 138,368 is a written
+intersection-degree calculation. The [quadratic quotient replay](python/gct_collision_quadratic_quotient.py)
+tests all five Frobenius twists and gives the exclusions above all 629
+eligible pure quotient points.
+
+The [global sections](manuscript/03-complexity/collision-global-sections.tex)
+use 24,005 split points above 30 degree-seven orbits in the second
+opposite-edge coefficient. The SHA-256 of the [compressed input](python/data/common_line_global_samples_f5_7.txt.gz)
+is `db7b32b14073a1835b9f99f8fef808af523933d872adba2b70cbbcbbb99195d9`.
+The [permanent evaluator](gct_common_line_resultants.cpp) checks the
+polar quotient and evaluates each cofactor with two auxiliary frames.
+The [interpolation checker](python/gct_collision_global_sections.py)
+recovers the primary, squared vertex-sum, and edge sections in the
+six-element invariant basis. The weights and uniqueness argument
+come from the graded invariant algebra and the universal resultant.
+
+The [unrestricted quadratic exclusion](manuscript/03-complexity/collision-global-projection.tex)
+uses a finite free algebra of rank 1,102 over the projection line.
+Its intrinsic norm identity, the degree bound from the weight filtration,
+and the specialization of the projective incidence are written here.
+The [matrix calculation](python/gct_collision_global_norms.py) constructs
+three determinants and four adjugate traces used in the projection.
+It checks the degree-preserving shear and calculates the two final base
+gcds and the unit ideal in each remaining fiber.
+The [native resultant evaluation](gct_quotient_norm_fibers.cpp) and
+[polynomial reconstruction](python/gct_collision_projection_crt.py)
+use 20,000 distinct degree-eight orbits to recover the three projected
+polynomials. The verifier checks their degrees 138,339, 141,300 and
+147,079, their remainders on all supplied orbits, and both Bézout
+identities for the joint gcd. These data imply that the unrestricted
+direction-image eliminant is one. The [end-to-end replay](python/gct_collision_global_replay.py)
+uses C++17, Python, NumPy, SymPy and python-flint. The new finite-field
+identities have executable and written evidence. The separate Lean
+star-ideal lemma takes branch certificates as inputs.
+
 The residual proposition uses irreducibility and multidegrees of the
 universal homogeneous resultant. On a transverse section its eight
 evaluation factors give the auxiliary square. Specialization in the

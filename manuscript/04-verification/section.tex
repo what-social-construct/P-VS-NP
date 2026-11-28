@@ -164,6 +164,27 @@
   twist. Theorem~\ref{thm:unrestricted-direction-orbits} counts the
   closed labeled points above a quotient point. \\
   \addlinespace
+  Finite quotient equations &
+  \path{python/gct_collision_global_chart.py} gives the covering chart
+  and checks five boundary ideals with msolve.
+  \path{python/gct_collision_total_zero.py} checks the section weights,
+  interpolation and coprime norms on the total-edge-sum-zero slice.
+  \path{python/gct_collision_quotient_image.py} constructs the image
+  and degree projections from five invariant functions.
+  \path{python/gct_collision_quotient_coordinates.py} counts 629 eligible
+  pure quotient points over \(\mathbb F_{25}\).
+  \path{python/gct_collision_quadratic_quotient.py} verifies the twisted
+  census and the geometric line exclusions. \\
+  \addlinespace
+  Empty collision quotient &
+  \path{python/gct_collision_global_replay.py} runs the two sample
+  replays, recovers five cofactor sections, and checks the projected
+  norms, their gcd, and the three final fiber ranks.
+  Theorem~\ref{thm:global-quadratic-empty} proves the interpolation
+  bounds and derives the complex exclusion by properness.
+  The evidence for this theorem is a written proof with executable
+  finite-field calculations. \\
+  \addlinespace
   Local readout algebra &
   \path{PvsNP/PermanentReadout.lean} parametrizes kernel differences
   at a unit minor. \path{PvsNP/ReadoutPivotIdeal.lean} computes the

@@ -1,6 +1,8 @@
-// Evaluate the three divided common-line resultants on the fixed face over F5.
-// Each stdin line contains x0 x1 y0 y1 y2 in F_(5^7), with Y = sum(y) = 1.
-// Stdout repeats the five packed inputs followed by G2 G3 G4. Build with C++17.
+// Evaluate divided common-line resultants over F_(5^7). The default vertex
+// face uses x0 x1 y0 y1 y2; --total-zero uses s x y z. These two evaluations
+// append G2 G3 G4 to each row. The three --global-*-slices modes use rows
+// b r s x y z grouped by b, and output indexed coefficient values on each
+// b-slice for python/gct_collision_global_sections.py. Build with C++17.
 #include <algorithm>
 #include <array>
 #include <iostream>
@@ -17,6 +19,10 @@ void require(bool condition, const char *message) {
   if (!condition)
     throw runtime_error(message);
 }
+
+struct ChartUnavailable : runtime_error {
+  using runtime_error::runtime_error;
+};
 
 // Discrete logarithms in F_5[w]/(w^7+3w+3). Each input integer encodes the
 // seven coefficients in base five, starting with the constant term.
@@ -172,25 +178,56 @@ pair<Triple, Triple> polar_values(const SymmetricMatrix &b,
 }
 
 using QuadraticForms = array<Matrix, 3>;
+
+struct SectionData {
+  Vector kernel;
+  Vector auxiliary;
+  Vector hyperplane;
+};
+
+Vector corrected_kernel(const array<Field, 6> &edges) {
+  const auto [e01, e02, e03, e12, e13, e23] = edges;
+  Field total = e01 + e02 + e03 + e12 + e13 + e23;
+  return {e01,
+          e02,
+          e03,
+          Field(3) * total - Field(2) * (e01 + e12 + e13),
+          e12,
+          e13,
+          Field(3) * total - Field(2) * (e02 + e12 + e23),
+          e23,
+          Field(3) * total - Field(2) * (e03 + e13 + e23)};
+}
+
+SectionData vertex_face(const array<Field, 5> &coordinates) {
+  auto [x0, x1, y0, y1, y2] = coordinates;
+  require(y0 + y1 + y2 == Field(1), "sample must have y0+y1+y2=1");
+  // In the tangent entry-sum hyperplane D=X00+X11+X33 equals -2T-X22.
+  Vector d{-2, -2, -2, 0, -2, -2, -1, -2, 0};
+  Vector h{0, 1, 0, 0, 1, 0, 0, 1, 0};
+  return {corrected_kernel({y2, x0, y1, x1, y0, -x0 - x1}), d, h};
+}
+
+SectionData total_zero_face(Field s, Field x, Field y, Field z,
+                            int auxiliary_slot) {
+  Field t = Field(-1) - s;
+  auto kernel = corrected_kernel(
+      {Field(1) + x, s + y, t + z, t - z, s - y, Field(1) - x});
+  Vector d(9);
+  d[auxiliary_slot] = 1;
+  // r=(X01+X23)/2 and r(B)=1. Subtracting the slot at B times r kills B.
+  d[0] -= Field(3) * kernel[auxiliary_slot];
+  d[7] -= Field(3) * kernel[auxiliary_slot];
+  Vector h{1, 1, 1, 0, 1, 1, 0, 1, 0};
+  return {kernel, d, h};
+}
+
 // Select a frame in which D,H are the last two coordinates of W. The returned
 // scalar converts its volume to the fixed determinant line of the ambient
 // tangent space.
-void compute_frame(const array<Field, 5> &coordinates, QuadraticForms &grams,
+void compute_frame(const SectionData &sample, QuadraticForms &grams,
                    Field &volume, int offset) {
-  auto [x0, x1, y0, y1, y2] = coordinates;
-  Field x2 = -x0 - x1;
-  Vector b(9);
-  b[0] = y2;
-  b[1] = x0;
-  b[2] = y1;
-  b[4] = x1;
-  b[5] = y0;
-  b[7] = x2;
-  Field sum = y0 + y1 + y2;
-  require(sum == Field(1), "sample must have y0+y1+y2=1");
-  b[3] = Field(3) * sum - Field(2) * (b[0] + b[4] + b[5]);
-  b[6] = Field(3) * sum - Field(2) * (b[1] + b[4] + b[7]);
-  b[8] = Field(3) * sum - Field(2) * (b[2] + b[5] + b[7]);
+  const Vector &b = sample.kernel;
   SymmetricMatrix B = lift_tangent(b);
   Matrix m = zero_matrix(9, 18);
   for (int i = 0; i < 9; i++) {
@@ -200,8 +237,8 @@ void compute_frame(const array<Field, 5> &coordinates, QuadraticForms &grams,
     auto linear = polar_values(B, direction).first;
     for (int j = 0; j < 3; j++)
       m[j][i] = linear[j];
-    m[7][i] = direction[0][0] + direction[1][1] + direction[3][3];
-    m[8][i] = direction[0][2] + direction[1][2] + direction[2][3];
+    m[7][i] = sample.auxiliary[i];
+    m[8][i] = sample.hyperplane[i];
     m[i][9 + i] = 1;
   }
   // B belongs to the polar kernel and to the kernels of D and H.
@@ -254,7 +291,8 @@ void compute_frame(const array<Field, 5> &coordinates, QuadraticForms &grams,
           }
         return;
       }
-  throw runtime_error("D,H do not extend to a frame of the corrected kernel");
+  throw ChartUnavailable(
+      "D,H do not extend to a frame of the corrected kernel");
 }
 
 // In the affine chart H=0, D=1 the three affine coordinates have 35
@@ -302,8 +340,9 @@ Field resultant_at_infinity(const AffineQuadrics &q) {
     for (int j = 0; j < (int)mixed.size(); j++)
       extra[i][j] = a[mixed[i]][mixed[j]];
   Field d = determinant(extra);
-  require(static_cast<bool>(d),
-          "Macaulay formula has a zero denominator in this frame");
+  if (!d)
+    throw ChartUnavailable(
+        "Macaulay formula has a zero denominator in this frame");
   return determinant(a) * d.inv();
 }
 
@@ -372,10 +411,10 @@ array<Operator, 5> position_operators(const AffineQuadrics &q) {
   return positions;
 }
 
-Triple evaluate(const array<Field, 5> &coordinates, int offset) {
+Triple evaluate(const SectionData &sample, int offset) {
   QuadraticForms grams;
   Field volume;
-  compute_frame(coordinates, grams, volume, offset);
+  compute_frame(sample, grams, volume, offset);
   AffineQuadrics q;
   for (auto &v : q)
     v.resize(35);
@@ -390,8 +429,8 @@ Triple evaluate(const array<Field, 5> &coordinates, int offset) {
         q[k][index_of(m)] += grams[k][i][j];
       }
   Field boundary_resultant = resultant_at_infinity(q);
-  require(static_cast<bool>(boundary_resultant),
-          "section has a point at infinity in D=1");
+  if (!boundary_resultant)
+    throw ChartUnavailable("section has a point at infinity in D=1");
   auto positions = position_operators(q);
   // The five position operators represent (z0,z1,z2,1,0). Use them to
   // evaluate the three bilinear polar rows in the eight-dimensional algebra.
@@ -440,7 +479,216 @@ Triple evaluate(const array<Field, 5> &coordinates, int offset) {
   return result;
 }
 
-int replay() {
+Triple vertex_resultants(const vector<Field> &coordinates) {
+  // Relabel the three incident/opposite edge pairs and verify every
+  // section value in two frames for each labeling. Offsets 0 and 5
+  // start the gauge search at the nonzero edges y2 and y0.
+  array<Field, 3> x{coordinates[0], coordinates[1],
+                    -coordinates[0] - coordinates[1]};
+  array<Field, 3> y{coordinates[2], coordinates[3], coordinates[4]};
+  const array<int, 3> identity{0, 1, 2};
+  auto permutation = identity;
+  Triple result;
+  do {
+    auto [a, b, c] = permutation;
+    const array<Field, 5> relabeled{x[a], x[b], y[a], y[b], y[c]};
+    const auto value = evaluate(vertex_face(relabeled), 0);
+    require(value == evaluate(vertex_face(relabeled), 5),
+            "resultants disagree between the two frames");
+    if (permutation == identity)
+      result = value;
+    else
+      require(result == value, "resultants disagree between edge permutations");
+  } while (next_permutation(permutation.begin(), permutation.end()));
+  return result;
+}
+
+Triple total_zero_resultants(const vector<Field> &coordinates) {
+  Field s = coordinates[0], x = coordinates[1], y = coordinates[2],
+        z = coordinates[3];
+  Triple result = evaluate(total_zero_face(s, x, y, z, 1), 5);
+  // The Klein four group changes two signs at a time. Recompute after each
+  // relabeling and use a second auxiliary covector in a different frame.
+  for (int flip_x : {1, -1})
+    for (int flip_y : {1, -1}) {
+      Field a = Field(flip_x) * x, b = Field(flip_y) * y,
+            c = Field(flip_x * flip_y) * z;
+      require(result == evaluate(total_zero_face(s, a, b, c, 2), 0) &&
+                  result == evaluate(total_zero_face(s, a, b, c, 1), 5),
+              "total-zero section values disagree between labelings or frames");
+    }
+  return result;
+}
+
+constexpr array<int, 6> basis_weights{0, 3, 4, 5, 6, 9};
+enum class Hyperplane { vertex, squared_vertex, edge };
+struct SliceTest {
+  Hyperplane hyperplane;
+  vector<int> weights;
+  int columns;
+};
+
+Vector packed_row(const string &line, int width) {
+  istringstream input(line);
+  Vector values;
+  for (int i = 0; i < width; ++i) {
+    int value;
+    require(static_cast<bool>(input >> value), "missing packed field element");
+    require(value >= 0 && value < field_order,
+            "packed value outside [0,78124]");
+    values.push_back(Field::unpack(value));
+  }
+  string extra;
+  require(!(input >> extra), "unexpected trailing input");
+  return values;
+}
+
+Triple global_resultants(const Vector &kernel,
+                         const array<Field, 4> &vertex_sums,
+                         Hyperplane hyperplane) {
+  const Vector total{1, 1, 1, 0, 1, 1, 0, 1, 0};
+  Vector h(9);
+  if (hyperplane == Hyperplane::edge) {
+    Field squares;
+    for (int i = 0; i < 9; ++i)
+      squares += total[i] * kernel[i] * kernel[i];
+    for (int i = 0; i < 9; ++i)
+      h[i] = total[i] * (Field(2) * kernel[i] - squares);
+  } else {
+    for (int j = 0; j < 9; ++j) {
+      Vector unit(9);
+      unit[j] = 1;
+      auto direction = lift_tangent(unit);
+      for (int v = 0; v < 4; ++v) {
+        // z_v(X)=X_vv - T(X)/2 + 2m_v(X) and H_B(X)=sum_v m_v(B)^p z_v(X).
+        Field corrected = direction[v][v] - Field(3) * total[j];
+        for (int k = 0; k < 4; ++k)
+          if (k != v)
+            corrected += Field(2) * direction[v][k];
+        h[j] += (hyperplane == Hyperplane::vertex
+                     ? vertex_sums[v]
+                     : vertex_sums[v] * vertex_sums[v]) *
+                corrected;
+      }
+    }
+  }
+  Triple first;
+  int found = 0;
+  for (int slot = 0; slot < 9; ++slot) {
+    Vector d(9);
+    d[slot] = 1;
+    for (int i = 0; i < 9; ++i)
+      d[i] -= Field(3) * kernel[slot] * total[i]; // T(B)=2
+    try {
+      Triple result = evaluate({kernel, d, h}, found == 0 ? 0 : 5);
+      if (found == 0) {
+        first = result;
+        ++found;
+      } else {
+        require(result == first,
+                "global section values disagree in two frames");
+        return first;
+      }
+    } catch (const ChartUnavailable &) {
+      // This auxiliary form or this determinant chart missed the section.
+    }
+  }
+  throw runtime_error("global sample lacks two usable auxiliary frames");
+}
+
+Vector global_interpolation_row(const Vector &sample, const SliceTest &test) {
+  Field b = sample[0], r = sample[1], s = sample[2], t = Field(1) - r - s;
+  Field x = sample[3], y = sample[4], z = sample[5];
+  require(r * s + r * t + s * t == b,
+          "sample lies above another second elementary coefficient");
+  Vector kernel = corrected_kernel({r + x, s + y, t + z, t - z, s - y, r - x});
+  auto B = lift_tangent(kernel);
+  array<Field, 4> sums{};
+  for (int i = 0; i < 4; ++i)
+    for (int j = 0; j < 4; ++j)
+      if (i != j)
+        sums[i] += B[i][j];
+  Field X = x * x, Y = y * y, Z = z * z;
+  Field m = X + Y + Z - r * X - s * Y - t * Z;
+  Field M = sums[0] * sums[1] * sums[2] * sums[3];
+  Field o = r * Y * Z + s * X * Z + t * X * Y;
+  array<Field, 6> basis{Field(1), m, M, o, m * m, M * o};
+  Field c = r * s * t;
+  Vector row;
+  for (int i = 0; i < 6; ++i) {
+    Field value = basis[i];
+    for (int j = 0; 3 * j + basis_weights[i] <= test.weights.back(); ++j) {
+      row.push_back(value);
+      value = value * c;
+    }
+  }
+  auto result = global_resultants(kernel, sums, test.hyperplane);
+  row.insert(row.end(), result.begin(), result.begin() + test.weights.size());
+  return row;
+}
+
+void write_global_slice(Field base, Matrix &rows, const SliceTest &test) {
+  int width = test.columns;
+  int augmented_width = width + static_cast<int>(test.weights.size());
+  require(static_cast<int>(rows.size()) >= width &&
+              static_cast<int>(rows.front().size()) == augmented_width,
+          "incomplete b-slice");
+  vector<int> pivots;
+  row_reduce(rows, augmented_width, &pivots);
+  require(static_cast<int>(pivots.size()) == width,
+          "inconsistent or rank-deficient b-slice");
+  for (int j = 0; j < width; ++j)
+    require(pivots[j] == j, "the section columns are not independent");
+  int row = 0;
+  for (int i = 0; i < 6; ++i)
+    for (int j = 0; 3 * j + basis_weights[i] <= test.weights.back(); ++j) {
+      cout << base.pack() << ' ' << i << ' ' << j;
+      for (size_t k = 0; k < test.weights.size(); ++k) {
+        auto coefficient = rows[row][width + k];
+        require(!coefficient || 3 * j + basis_weights[i] <= test.weights[k],
+                "slice coefficient exceeds section weight");
+        cout << ' ' << coefficient.pack();
+      }
+      cout << '\n';
+      ++row;
+    }
+}
+
+int replay_global_slices(const SliceTest &test) {
+  initialize_field();
+  initialize_monomials();
+  string line;
+  Matrix rows;
+  int base = -1, count = 0, slices = 0;
+  while (getline(cin, line)) {
+    ++count;
+    try {
+      auto values = packed_row(line, 6);
+      int next = values[0].pack();
+      if (next != base) {
+        if (!rows.empty()) {
+          write_global_slice(Field::unpack(base), rows, test);
+          rows.clear();
+        }
+        require(next > base, "expected increasing contiguous b-slices");
+        base = next;
+        ++slices;
+      }
+      rows.push_back(global_interpolation_row(values, test));
+    } catch (const exception &error) {
+      throw runtime_error("sample " + to_string(count) + ": " + error.what());
+    }
+  }
+  require(cin.eof() && !rows.empty(), "expected global samples");
+  write_global_slice(Field::unpack(base), rows, test);
+  cout.flush();
+  require(static_cast<bool>(cout), "could not write global slices");
+  cerr << count << " samples; " << slices << " slices of rank " << test.columns
+       << "\n";
+  return 0;
+}
+
+int replay(bool total_zero) {
   initialize_field();
   initialize_monomials();
   string line;
@@ -448,41 +696,11 @@ int replay() {
   while (getline(cin, line)) {
     ++count;
     try {
-      istringstream input(line);
-      array<int, 5> packed;
-      array<Field, 5> coordinates;
-      for (int i = 0; i < 5; i++) {
-        require(static_cast<bool>(input >> packed[i]),
-                "expected five packed field elements");
-        require(packed[i] >= 0 && packed[i] < field_order,
-                "packed value outside [0,78124]");
-        coordinates[i] = Field::unpack(packed[i]);
-      }
-      string extra;
-      require(!(input >> extra), "unexpected trailing input");
-      // Relabel the three incident/opposite edge pairs and verify every
-      // section value in two frames for each labeling. Offsets 0 and 5
-      // start the gauge search at the nonzero edges y2 and y0.
-      array<Field, 3> x{coordinates[0], coordinates[1],
-                        -coordinates[0] - coordinates[1]};
-      array<Field, 3> y{coordinates[2], coordinates[3], coordinates[4]};
-      const array<int, 3> identity{0, 1, 2};
-      auto permutation = identity;
-      Triple result;
-      do {
-        auto [a, b, c] = permutation;
-        const array<Field, 5> relabeled{x[a], x[b], y[a], y[b], y[c]};
-        const auto value = evaluate(relabeled, 0);
-        require(value == evaluate(relabeled, 5),
-                "resultants disagree between the two frames");
-        if (permutation == identity)
-          result = value;
-        else
-          require(result == value,
-                  "resultants disagree between edge permutations");
-      } while (next_permutation(permutation.begin(), permutation.end()));
-      for (auto value : packed)
-        cout << value << ' ';
+      auto coordinates = packed_row(line, total_zero ? 4 : 5);
+      Triple result = total_zero ? total_zero_resultants(coordinates)
+                                 : vertex_resultants(coordinates);
+      for (auto value : coordinates)
+        cout << value.pack() << ' ';
       cout << result[0].pack() << ' ' << result[1].pack() << ' '
            << result[2].pack() << '\n';
     } catch (const exception &err) {
@@ -498,9 +716,19 @@ int replay() {
 }
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
   try {
-    return replay();
+    if (argc == 2 && std::string(argv[1]) == "--global-slices")
+      return replay_global_slices({Hyperplane::vertex, {368, 376, 384}, 764});
+    if (argc == 2 && std::string(argv[1]) == "--global-squared-slices")
+      return replay_global_slices({Hyperplane::squared_vertex, {400}, 795});
+    if (argc == 2 && std::string(argv[1]) == "--global-edge-slices")
+      return replay_global_slices({Hyperplane::edge, {400}, 795});
+    bool total_zero = argc == 2 && std::string(argv[1]) == "--total-zero";
+    require(argc == 1 || total_zero, "usage: gct_common_line_resultants "
+                                     "[--total-zero|--global-slices|--global-"
+                                     "squared-slices|--global-edge-slices]");
+    return replay(total_zero);
   } catch (const std::exception &error) {
     std::cerr << error.what() << '\n';
     return 1;

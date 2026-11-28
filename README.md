@@ -24,8 +24,10 @@ The [theorem targets](manuscript/03-complexity/theorem-targets.tex) work
 backward from two questions. Can a symmetric three-plane through the
 all-ones $4\times4$ matrix have constant permanent? Can an algorithm
 use a decomposition of an encoded witness family to select a witness in
-polynomial time? The [target register](SEMANTIC-PARITY.md#theorem-targets)
-identifies the missing certificates and the Lean results that would use them.
+polynomial time? For the first question, every such three-plane must have
+injective corrected-diagonal readout, both in characteristic five and
+over $\mathbb C$. Existence on that branch remains open.
+[Collision-branch theorem](manuscript/03-complexity/collision-global-projection.tex) · [Target register](SEMANTIC-PARITY.md#theorem-targets)
 
 ## Reproduce the draft
 
@@ -171,25 +173,60 @@ On the pencil face $[m_2:m_3]=[0:1]$, the pure directions form an open
 of a geometrically integral degree-24 curve. Imposing a common line
 gives the empty scheme. Together with the slice exclusion, this makes
 the entire quadratic kernel-direction locus finite over both
-$\overline{\mathbb F}_5$ and $\mathbb C$. Whether any direction survives
-with all four vertex sums nonzero remains open.
+$\overline{\mathbb F}_5$ and $\mathbb C$. A second exclusion proves that
+the total edge sum is nonzero at every surviving direction.
 [Direction locus](manuscript/03-complexity/collision-kernel-quadrics.tex) · [Fixed-face proof](manuscript/03-complexity/common-line-image-certificate.tex)
 
 On the remaining locus each geometric direction has 24 distinct vertex
 labelings. At five, Frobenius preserves none of these 24-element sets
-individually. Thus a nonempty locus would have at least 48 geometric
+individually. The five Frobenius twists over $\mathbb F_{25}$ account for
+629 eligible pure quotient points. Every one has an empty geometric
+common-line fiber. Thus a nonempty locus would have at least 72 geometric
 directions. Above a closed point of degree $d$ on the quotient by $S_4$,
 the labelings split into $24/e$ closed points of degree $de$, where
-$d\ge2$ and $e\in\{1,2,3,4\}$. In particular there would be at least
-six labeled arithmetic components. Computing the coordinate algebra of this
-finite reduced quotient is the remaining existence test. An upper bound of
-one on its dimension over $\mathbb F_5$ would prove it empty.
-[Orbit theorem](manuscript/03-complexity/collision-direction-orbits.tex)
+$d\ge3$ and $e\in\{1,2,3,4\}$. In particular there would be at least
+six labeled arithmetic components.
+[Orbit theorem](manuscript/03-complexity/collision-direction-orbits.tex) · [Quadratic-field quotient test](python/gct_collision_quadratic_quotient.py)
+
+**The unrestricted quadratic collision quotient is empty.** Five invariant
+coordinates describe the pure directions up to relabeling and scaling on
+the chart where half the total edge sum equals one. A separate calculation
+excludes its boundary. Three projected norms then force every possible
+common line onto $b+c=2$ or $3$. The two fibers leave just three base pairs,
+$(1,1),(2,0),(0,3)$. At each pair the five necessary sections generate the
+unit ideal in the entire six-dimensional fiber algebra. Thus the quotient
+has degree zero and zero Frobenius orbits. Proper specialization excludes
+the collision branch over $\mathbb C$ as well.
+[Coordinates](manuscript/03-complexity/collision-quotient-coordinates.tex) · [Boundary](manuscript/03-complexity/collision-total-zero.tex) · [Sections](manuscript/03-complexity/collision-global-sections.tex) · [Projection and final fibers](manuscript/03-complexity/collision-global-projection.tex)
+
+To replay the exclusion from the supplied samples, use a little-endian
+host with a C++17 compiler, Python, NumPy, SymPy and python-flint.
+The command builds both evaluators in temporary storage. Its optional
+output file contains the projected polynomials and Bézout data.
+
+~~~sh
+python3 python/gct_collision_global_replay.py --output norms.json
+~~~
 
 ~~~sh
 python3 python/gct_collision_stabilizers.py
 python3 python/gct_collision_cubic_field.py
 python3 python/gct_collision_quartic_twist.py
+python3 python/gct_collision_global_chart.py --verify-boundary msolve
+python3 python/gct_collision_quotient_coordinates.py
+python3 python/gct_collision_quadratic_quotient.py
+python3 python/gct_collision_quotient_image.py
+~~~
+
+Use `--emit-image` or `--emit-degree` on the quotient image script to
+generate the complete msolve input. In both cases the first 17 variables
+are the chart variables. The quotient calculation implies that the reduced
+basis is $[1]$. The following gives the separate direct elimination input.
+[Covering chart](manuscript/03-complexity/collision-global-chart.tex) · [Quotient image](manuscript/03-complexity/collision-quotient-image.tex)
+
+~~~sh
+python3 python/gct_collision_quotient_image.py --emit-degree > /tmp/quotient-degree.ms
+msolve -f /tmp/quotient-degree.ms -o /tmp/quotient-degree.out -e 17 -g 2
 ~~~
 
 ~~~sh
@@ -280,6 +317,15 @@ python3 python/gct_common_line_image_algebra.py /tmp/common-line-values.txt
 Pass the optional flag `--emit-norms /tmp/common-line-norms.json` to
 write the three norm polynomials and a Bézout identity for the first
 pair. Coefficient arrays begin with the constant term.
+
+The total-edge-sum-zero calculation uses the same C++ executable and
+its own degree-seven samples. The first two norms have degrees
+2,014 and 2,064 and satisfy a Bézout identity over $\mathbb F_5$.
+
+~~~sh
+/tmp/common-line-resultants --total-zero < python/data/common_line_total_zero_f5_7.txt > /tmp/total-zero-values.txt
+python3 python/gct_collision_total_zero.py /tmp/total-zero-values.txt
+~~~
 
 The earlier full-level exclusion has a separate replay. Six exact
 Gröbner bases exclude a cubic companion in the pencil center. A
