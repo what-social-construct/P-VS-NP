@@ -13,8 +13,10 @@ from gct_collision_slice import verify_quadratic_slice
 from gct_permanent_frobenius import extension_tables
 
 
-def evaluate_batch(polynomial, coordinates, add, multiply):
-    """Evaluate a sparse F5 polynomial on columns of field-encoded coordinates."""
+def evaluate_batch(polynomial, coordinates, add, multiply, encode=lambda value: int(value) % 5):
+    """Evaluate a sparse polynomial on packed field coordinates with the given coefficient encoding."""
+    if not polynomial:
+        return np.zeros(coordinates.shape[1], dtype=np.uint8)
     powers = []
     for column, max_power in zip(coordinates, polynomial.degrees()):
         column_powers = [1, column]
@@ -23,7 +25,7 @@ def evaluate_batch(polynomial, coordinates, add, multiply):
         powers.append(column_powers)
     result = np.zeros(coordinates.shape[1], dtype=np.uint8)
     for exponents, coeff in polynomial.items():
-        term = int(coeff) % 5
+        term = encode(coeff)
         for i, n in enumerate(exponents):
             if n:
                 term = multiply[term, powers[i][n]]

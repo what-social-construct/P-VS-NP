@@ -1,0 +1,88 @@
+\paragraph{All readout planes over the quadratic field.}
+Let \(k=\mathbb F_5\), \(K=\mathbb F_{25}\), and write \(z\) for
+the corrected-diagonal map into \(T\). A level two-plane \(W\) is
+eligible to lie in a level three-plane only if \(z|_W\) has rank
+two, by Proposition~\ref{prop:unit-readout-collision}.
+
+\begin{theorem}[Exclusion of quadratic marked two-planes]
+\label{thm:all-quadratic-marked-planes}
+At \(J_4\) there are 4,036 symmetric level two-planes defined over
+\(K\) on which \(z\) has rank two. None lies in a level three-plane
+over \(\bar k\). Consequently a complex symmetric level three-plane
+at \(J_4\) cannot contain a two-plane defined over a number field
+with a place of residue degree one or two above five. This applies
+to every quadratic number field.
+\end{theorem}
+\begin{proof}
+There is also a short exclusion from the single-direction calculation.
+For eligible \(W\), the plane \(H=z(W)\) is the kernel of one
+\(K\)-linear equation on \(K^3\). On \(k^3\) this imposes at most
+two \(k\)-linear equations. Hence there exists a nonzero \(r\in H\cap
+k^3\). Its unique lift in \(W\) is a \(K\)-rational level direction
+with rational readout. Proposition~\ref{prop:gct-quadratic-marked-direction}
+excludes that direction from every geometric three-plane. A rank-deficient
+\(W\) is already excluded by the unit-readout proposition.
+
+For the count and a direct exclusion at each pair, use the unique
+image \(H=z(W)\subset T_K\).
+There are \(25^2+25+1=651\) choices. Represent a normal to \(H\)
+by \((a,b,c,0)\), modulo constants in all four coordinates and
+nonzero scalar, and normalize its first nonzero entry to one.
+Permutation of the four entries, subtraction of the last entry,
+and renormalization give the vertex action. Adjoining coefficientwise
+fifth power gives 27 orbits. Five of them cover the 31 rational
+readout planes of Proposition~\ref{prop:gct-quadratic-marked-pairs}.
+
+For each representative choose a normalized rational vector
+\(r\) in \(H\). When \(H\) is defined over \(k\), complete \(r\) to a rational basis
+\(r,s\) of \(H\). Otherwise choose \(s\) over \(K\).
+Take a standard basis vector outside \(H\) as the third readout.
+There is exactly one ordered pair above \(r,s\) for each graph on \(H\).
+Run the pure-column and binary permanent tests of
+Proposition~\ref{prop:gct-quadratic-marked-pairs} over \(K\).
+For a nonrational \(s\), the first mixed coefficient of degree \(i\)
+is the directional derivative of \(q_i\) in the second edge and
+readout coordinates. This gives all three polar tests in the same
+field as the pure equations.
+
+The table weights each representative by its orbit size. For each
+pair the original ternary permanent is recovered on the simplex
+of 35 nodes of total degree at most four. The evaluation matrix is
+invertible over \(k\). The nine first-order coefficients yield the
+rank and the compatibility test. At full rank the unique candidate
+is tested in the ten remaining coefficients. At the lower compatible
+ranks, substitution of the affine linear solution retains one, two
+or three free variables. Interpolation on the corresponding degree-four
+simplex recovers the ten polynomials over \(K\). Their reduced
+Gr\"obner basis is \([1]\) in each case, computed with
+\(\theta^2-2\) adjoined over \(k\). The higher-coefficient column
+counts unique candidates failing one of these equations.
+\[
+\begin{array}{l|r|rrr}
+ &\#W&\text{inconsistent}&\text{higher coefficient}&\text{unit ideal}\\ \hline
+ \rank M=6&3668&1896&1772&0\\
+ \rank M=5&308&100&0&208\\
+ \rank M=4&48&0&0&48\\
+ \rank M=3&12&0&0&12\\ \hline
+ \text{all}&4036&1996&1772&268
+\end{array}
+\]
+These obstructions are preserved by field extension, vertex
+permutation, and Frobenius. The replay prints the orbit size, pair
+count, and certificate counts at each representative. It also counts
+the rational directions on each mark. For rational \(H\) there are
+six rational readout lines to check. Otherwise the equation for
+\(H\) imposes two independent linear conditions on \(k^3\), giving
+just one possible rational readout line. Of the 4,036 planes, 156
+contain six rational directions, 708 contain one, and 3,172 contain none.
+
+For the complex assertion, extend the specified two-plane across
+the valuation ring of the given place by properness of the
+Grassmannian. Its special point is defined over a subfield of \(K\).
+The incidence of geometric level three-planes containing this
+section is closed in a relative Grassmannian, hence proper. A
+nonempty geometric generic fiber would give a nonempty geometric
+special fiber. Any such special three-plane has invertible readout.
+It would therefore contain one of the 4,036 excluded marks. The
+residue degree at a place of a quadratic number field is at most two.
+\end{proof}

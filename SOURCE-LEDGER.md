@@ -897,6 +897,37 @@ by its zero star or an exact companion-ideal certificate. The
 number-field conclusion uses properness of the flag of planes
 containing a fixed projective direction.
 
+For marked pairs, the diagonal reconstruction, the twelve binary
+coefficients and the integral unit-readout proposition are the inputs
+to the rank stratification. The bounded Macaulay test follows from
+the absence of a projective solution at infinity and a complete
+intersection with a homogeneous parameter. Its matrix corank counts
+the length including nilpotents. The integral star-supported example
+uses the original permanent over $\mathbb Z[1/6]$. [Rank proof](manuscript/03-complexity/marked-rank-decomposition.tex) · [Exact matrix checker](python/gct_marked_completion.py) · [Stacks, regular sequences](https://stacks.math.columbia.edu/tag/02JN)
+
+The quadratic-field calculations use $\theta^2=2$ and the permanent
+coefficient generator. The five rational readout-plane types yield a
+seven-point arithmetic slice on the fixed $H$ and 616 pairs in total.
+The 27-orbit calculation also uses nonrational readout planes.
+Orbit-weighted direct pair tests exhaust 4,036 graphs. The single-mark
+calculation instead tests one companion readout per exclusion, using
+the degree-four identities or an exact unit basis. The implication
+from directions to all quadratic-field two-planes follows by taking
+the kernel of one quadratic-field equation on $\mathbb F_5^3$.
+Projectivity of the incidence gives the number-field assertions.
+[Fixed readout](python/gct_marked_quadratic_pairs.py) · [All readout planes](python/gct_quadratic_readout_orbits.py) · [Individual directions](python/gct_quadratic_marked_directions.py) · [Stacks, proper morphisms](https://stacks.math.columbia.edu/tag/01W0)
+
+The permutation-mark calculations substitute the eigenvector equations
+into the binary permanent before taking exact Gröbner bases at five.
+Two relabelings impose complementary necessary conditions in the
+positive double-transposition case. These checks concern marks in a
+plane with arbitrary other columns. The earlier full-plane symmetry
+and semilinear-twist exclusions supply freeness and the absence of
+a fixed quotient orbit in the arithmetic decomposition. The Lean
+result computes cycles on regular group labels. Grouping the
+Artin factors uses the actual action on the level scheme.
+[Eigencharts](python/gct_marked_direction_slice.py) · [Plane and twist exclusions](manuscript/03-complexity/gct-extension.tex) · [Group lemma](lean/PvsNP/LabeledFiber.lean) · [Arithmetic decomposition](manuscript/03-complexity/level-orbit-decomposition.tex) · [Stacks, Artinian rings](https://stacks.math.columbia.edu/tag/00J4) · [Stacks, étale schemes over a field](https://stacks.math.columbia.edu/tag/03QR)
+
 The residual proposition uses irreducibility and multidegrees of the
 universal homogeneous resultant. On a transverse section its eight
 evaluation factors give the auxiliary square. Specialization in the

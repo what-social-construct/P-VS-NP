@@ -1,0 +1,52 @@
+\paragraph{Arithmetic components of the remaining level scheme.}
+Let \(Y_5\) be the finite scheme of symmetric level three-planes at
+\(J_4\) over \(k=\mathbb F_5\). Each geometric point has 24 vertex
+labelings in its \(S_4\)-orbit. The arithmetic components can be
+described before determining which orbits occur.
+
+\begin{theorem}[Local algebra decomposition of the level scheme]
+\label{thm:level-frobenius-decomposition}
+Group the geometric points of \(Y_5\) into \(S_4\)-orbits and let
+\(q\) run through the Frobenius cycles of those orbits. For each
+\(q\) there are integers \(d_q\ge2\) and
+\(e_q\in\{1,2,3,4\}\), with \(d_qe_q\ge3\), and a local Artin
+\(k\)-algebra \(A_q\) such that
+\[
+ \Gamma(Y_5,\mathcal O_{Y_5})\ \simeq\ \prod_q A_q^{\,24/e_q},
+ \qquad
+ A_q/\mathfrak m_q\ \simeq\ \mathbb F_{5^{d_qe_q}} .
+\]
+Here the power denotes a direct product. If the level scheme is
+inhabited, it has at least six distinct irreducible components over
+\(k\) and at least 48 geometric points. A single Frobenius orbit
+cannot be its support.
+\end{theorem}
+\begin{proof}
+Finiteness, freeness of the vertex action on geometric planes, and
+the absence of a Frobenius-stable vertex orbit were proved in
+Section~\ref{sec:gct-path}. Fix a cycle of length \(d_q\) in the set
+of vertex orbits. Choose a geometric point \(y\) above its first
+orbit and write \(F^{d_q}(y)=g y\). The return map on the 24 points
+\(a y\) is \(a y\mapsto (a g)y\) since Frobenius commutes with
+vertex permutations. Thus \(e_q=\operatorname{ord}(g)\), independent
+of the choice of \(y\), and there are \(24/e_q\) Frobenius
+cycles of length \(d_q e_q\). These cycles are precisely the
+closed points above \(q\) and give the stated residue degrees
+\cite{stacksEtalePoint}. A level three-plane defined over
+\(\mathbb F_{25}\) would contain a two-plane defined there,
+contradicting Theorem~\ref{thm:all-quadratic-marked-planes}.
+This excludes residue degrees one and two for the planes themselves.
+
+The coordinate algebra of a finite scheme is the product of its
+local Artin factors \cite{stacksArtinianFactors}. Left vertex translations permute the closed
+points above \(q\) transitively and act over \(k\) on the full
+scheme. Their induced maps therefore identify all the local factors
+above \(q\) as \(k\)-algebras, including their nilpotents. Grouping
+these factors gives the formula. Since \(d_q\ge2\) and \(e_q\le4\),
+a single quotient cycle already accounts for at least 48 geometric
+points and six closed points. In dimension zero each closed point
+is an irreducible component.
+\end{proof}
+The number of quotient cycles and the local lengths of the factors
+are undetermined. The formula permits the zero algebra, corresponding
+to the empty level scheme.

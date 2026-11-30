@@ -13,6 +13,7 @@ public import PvsNP.FiniteSymmetry
 public import PvsNP.GeometricExistence
 public import PvsNP.IncidenceObservations
 public import PvsNP.InvariantClosure
+public import PvsNP.LabeledFiber
 public import PvsNP.LevelSetExtension
 public import PvsNP.OrbitClosureSeparation
 public import PvsNP.OrientationContact

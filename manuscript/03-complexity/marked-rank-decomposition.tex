@@ -1,0 +1,187 @@
+\paragraph{The completion scheme on each rank stratum.}
+Keep the marked readout plane \(H\) from the two-column restriction
+of Proposition~\ref{prop:injective-coefficient-collision}, with basis
+\(t^a=(1,0,0)\), \(t^b=(0,1,2)\) and complement \(t^c=(0,0,1)\).
+Let \(P\) be the scheme over \(\mathbb Z_{(5)}\) of the twelve
+two-column level equations in the twelve edge entries of \(a,b\).
+Let \(Y\to P\) forget the third column of a full level frame.
+
+\begin{proposition}[Rank decomposition of the marked completion]
+\label{prop:marked-rank-strata}
+The nine first-order equations for the six third-column edges \(v\)
+have the form \(Mv+\eta=0\) on \(P\), with
+\(2\le\operatorname{rank}M\le6\) at every geometric point.
+For each rank \(r\), fix a total ordering of the \(r\)-row,
+\(r\)-column minors, ordered first by column set and then by row
+set, both lexicographically. Impose the vanishing of the
+\((r+1)\)-minors and the preceding \(r\)-minors, and invert the
+selected minor. These locally closed strata partition the points
+of \(P\). On each stratum the preimage in \(Y\) has an explicit
+presentation with \(6-r\) free edge coordinates and ten higher
+equations over the compatible base.
+\end{proposition}
+\begin{proof}
+The first two rows of \(M\) are twice the edge pairings with \(a,b\)
+for \(G_E\). Their values on \(a,b\), after division by two, form
+the Gram matrix of \(Zt^a,Zt^b\) because the pair is level. This matrix
+is \(\left(\begin{smallmatrix}2&3\\3&14\end{smallmatrix}\right)\),
+with determinant \(19\), a unit over \(\mathbb Z_{(5)}\). Hence the
+two rows are independent in every fiber. Taking the first nonzero
+minor of the actual rank gives the unique stratum of a point.
+
+In the coordinate ring of a stratum, permute the selected rows
+and columns to the front, and write
+\[
+               M=\begin{pmatrix}A&B\\ C&E\end{pmatrix},\qquad
+               \eta=\binom{\eta_1}{\eta_2}.
+\]
+The selected determinant \(\det A\) is a unit. Bordering \(A\) by one
+unused row and column gives \(\det A\) times the corresponding entry
+of \(E-CA^{-1}B\). Thus this entire matrix vanishes in the stratum
+ring. Set \(x=v_{\rm free}\). The first \(r\) equations solve uniquely
+for \(v_{\rm pivot}=-A^{-1}(\eta_1+Bx)\). The remaining \(9-r\)
+equations become \(\eta_2-CA^{-1}\eta_1=0\) on the base.
+Quotient by those constants and substitute the solved edges into
+the ten remaining pencil coefficients. Polynomial substitution and
+projection onto the free coordinates are inverse on coordinate
+rings. Thus the presentation describes the scheme on each stratum,
+including its multiplicities. The sets of points are disjoint, and
+specialization in \(P\) can move between strata.
+\end{proof}
+
+\begin{theorem}[A bounded matrix for the entire completion fiber]
+\label{thm:marked-fiber-macaulay}
+At any compatible field-valued pair on a rank stratum put \(n=6-r\).
+Homogenize the pivot solution by replacing \(\eta_1\) with
+\(h\eta_1\), keeping \(v_{\rm free}=x\), and prescribing \(hZt^c\)
+as the third corrected diagonal. This gives six quadrics, three
+cubics and one quartic in \(h,x_1,\ldots,x_n\). A zero coefficient retains
+its prescribed degree. Let the rows of \(\mathcal M_D\) be their
+monomial multiples of total degree \(D\), in the monomial basis of
+that degree. The corank (number of columns minus rank) is the
+dimension of the completion fiber algebra over the given field.
+In particular full column rank excludes all geometric completions.
+The bounds and matrix sizes are
+\[
+\begin{array}{c|rrrrr}
+ r&2&3&4&5&6\\ \hline
+ n&4&3&2&1&0\\
+ D&11&10&8&6&4\\
+ \#\text{ columns}&1365&286&45&7&1\\
+ \text{maximum fiber length}&108&36&12&4&1 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Let \(k\) be the residue field and put \(J=(f_1,\ldots,f_{10})\)
+for the homogeneous higher coefficients just constructed. A term of
+third-pencil-parameter degree \(j\) uses \(j\) entries of the third
+matrix, so it is homogeneous of degree \(j\) in \(h,x\). Expanding
+the possible terms for permanent degrees two, three and four gives
+the displayed degree list.
+
+There are no geometric points at \(h=0\). Indeed a nonzero \(x\)
+there gives a nonzero third edge vector, because its free slots
+equal \(x\). Its corrected diagonal is zero. The two marked
+readouts are independent, so the three tangent directions would be
+independent. The base pair equations, the solved linear equations
+and the ten homogeneous coefficients together impose the full
+level identity on this three-plane. This contradicts the injectivity
+of the corrected diagonal in Proposition~\ref{prop:unit-readout-collision}.
+Thus the homogeneous equations on the chart \(h=1\) describe every
+geometric point of the projective fiber.
+
+We prove a uniform degree at which the matrix measures its full
+length. Write the prescribed degrees in decreasing order as
+\(d_1,\ldots,d_{10}\) and set
+\[
+        \rho=\sum_{i=1}^{n}(d_i-1),\qquad D=\rho+d_{n+1}.
+\]
+Rank and vector space dimension commute with field extension, so
+work over \(\bar k\). The restrictions \(f_i(0,x)\) have only the
+origin as a common zero. We may change homogeneous generators so
+that the \(n\) slots of highest degree restrict to a regular
+sequence in \(\bar k[x_1,\ldots,x_n]\). Here is the degree argument.
+At the \(j\)-th step in increasing order among those \(n\) slots,
+with current degree \(e\), at most \(n-j\) of the ten degrees exceed
+\(e\). The restrictions of degree at most \(e\) therefore generate
+an ideal of height at least \(j\), by the height theorem. The
+associated primes of the preceding regular sequence have height
+\(j-1<n\). At each such prime a lower-degree form outside it may
+be multiplied up to degree \(e\) by a variable outside it.
+Consequently a general degree-\(e\) combination of the available
+forms and their monomial multiples avoids all these primes.
+The choices giving a regular sequence form a nonempty open set
+(the homogeneous resultant on \(x_1,\ldots,x_n\) is nonzero).
+In the same parameter space the coefficient blocks on slots of equal
+degree can be made invertible, another nonempty open condition.
+Taking both conditions gives an invertible homogeneous change of
+the ten generators, triangular by degree. The remaining generators
+after the \(n\) selected ones have degrees at most \(d_{n+1}\).
+For \(n=0\) the selected sequence is empty.
+
+Let \(T\) be the quotient of \(\bar k[h,x]\) by the selected forms.
+Those forms together with \(h\) give a homogeneous system of
+parameters, hence a regular sequence \cite{stacksRegularParameters}. In particular \(h\) acts
+injectively on \(T\). The complete intersection \(T/hT\) has
+Hilbert series \(\prod_{i=1}^n(1+t+\cdots+t^{d_i-1})\).
+A lifted homogeneous basis of \(T/hT\) freely generates \(T\)
+over \(\bar k[h]\). Reduction by \(h\) gives generation degree by
+degree, and any relation can be reduced modulo \(h\) and divided
+by \(h\) until every coefficient vanishes. The basis degrees are
+at most \(\rho\), and its size is \(\prod_{i=1}^n d_i\).
+
+Inside \(T\), the ideal of the remaining forms is generated as a
+\(\bar k[h]\)-module by their products with that basis, all of degrees
+at most \(D\). For every \(s\ge D\), multiplication by \(h\) from
+degree \(s\) to degree \(s+1\) is an isomorphism on \(T\) and on
+this ideal. It follows that the degree-\(D\) quotient of
+\(\bar k[h,x]/J\) equals its stabilized graded piece, which
+dehomogenization identifies with the affine fiber algebra as a
+vector space. Its dimension is at most \(\prod_{i=1}^n d_i\).
+The row space of \(\mathcal M_D\) is precisely \(J_D\). Subtracting
+its rank from \(\binom{D+n}{n}\) proves the table and the theorem.
+\end{proof}
+
+Over a compatible pivot stratum with coordinate ring \(S\), the full
+column minors of this same matrix cut out the support of the
+projected completion locus. For the scheme-theoretic image the
+ideal is \((J:h^\infty)\cap S\), since the affine chart has ring
+\(((S[h,x]/J)[h^{-1}])_0\). This formula retains the kernel of the
+map from the base even when the fiber ranks alone do not determine
+its scheme structure.
+
+\begin{proposition}[Maximality of the star-supported level two-plane]
+\label{prop:star-pair-maximal}
+Over any field of characteristic other than two or three, the
+two-plane of Section~\ref{sec:gct} supported on the first row and
+column is contained in no geometric level three-plane at \(J_4\).
+\end{proposition}
+\begin{proof}
+Use zero diagonal and edge columns
+\[
+             a=(1,0,-1,0,0,0),\qquad b=(0,1,-1,0,0,0)
+\]
+in the usual edge order. Their corrected diagonals are
+\((0,2,0,-2)\) and \((0,0,2,-2)\). The linear permanent coefficient
+is six times the entry sum. Its vanishing makes the corrected diagonal
+traceless in the stated characteristics. Subtracting multiples of the
+two directions from a proposed third one puts its corrected diagonal
+in the form \(h(1,0,0,-1)\), allowing \(h=0\).
+In the first-order matrix the first five rows and columns have
+determinant \(-576\), with rows ordered as in the marked-pair
+calculation above. Direct expansion of the permanent gives
+the corresponding solution for the six third-column edges:
+\[
+        (-h/2-7x,\,-h/2-7x,\,-h-7x,\,x,\,x,\,x).
+\]
+The pure quadratic and cubic coefficients of the third direction
+satisfy
+\[
+        q_2=8h^2+192hx+1008x^2,\qquad q_3-2xq_2=96x^3 .
+\]
+These are polynomial identities over \(\mathbb Z[1/6]\), where
+the pivot determinant is a unit. Thus every geometric solution has
+\(x=0\), and \(q_2=0\) then forces \(h=0\). The normalized third
+direction is zero, contrary to independence.
+\end{proof}

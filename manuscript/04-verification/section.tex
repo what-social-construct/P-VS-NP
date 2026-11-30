@@ -195,6 +195,31 @@
   replays the rational-direction exclusions of
   Theorem~\ref{thm:rational-marked-readout}. \\
   \addlinespace
+  Marked completion fibers &
+  Theorem~\ref{thm:marked-fiber-macaulay} proves a uniform Macaulay
+  degree bound on the fixed readout plane.
+  \path{python/gct_marked_completion.py} checks the star-supported
+  pair, rank-deficient fibers and controls of lengths up to 108. \\
+  \addlinespace
+  Quadratic marked directions and two-planes &
+  \path{python/gct_marked_quadratic_pairs.py} verifies the seven-point
+  algebra and the five rational readout types.
+  \path{python/gct_quadratic_marked_directions.py} tests individual
+  directions with prime-field projective readout.
+  \path{python/gct_quadratic_readout_orbits.py} enumerates the 27
+  readout-plane orbits and all 4,036 eligible marked two-planes.
+  Theorem~\ref{thm:all-quadratic-marked-planes} gives two routes to
+  geometric exclusion and the number-field consequence. \\
+  \addlinespace
+  Symmetric marks and Frobenius orbits &
+  \path{python/gct_marked_direction_slice.py} checks exact companion
+  ideals for permutation eigenvectors in characteristic five.
+  \path{PvsNP/LabeledFiber.lean} proves the return-map calculation
+  on regular group labels and the six-cycle bound for \(S_4\).
+  The geometric action, finite-field descent, and the local algebra
+  decomposition in Theorem~\ref{thm:level-frobenius-decomposition}
+  have written proofs. \\
+  \addlinespace
   Local readout algebra &
   \path{PvsNP/PermanentReadout.lean} parametrizes kernel differences
   at a unit minor. \path{PvsNP/ReadoutPivotIdeal.lean} computes the

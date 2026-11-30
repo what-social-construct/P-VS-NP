@@ -225,6 +225,31 @@ python3 python/gct_permanent_readout_graph.py --emit full > /tmp/readout-graph.m
 python3 python/gct_permanent_marked_readout.py
 ~~~
 
+**The full level scheme at five is empty or has at least six irreducible components.**
+For each Frobenius cycle of vertex orbits, the coordinate algebra has
+$24/e$ isomorphic local factors, where $e$ is the order of a permutation
+of four vertices. This allows nilpotents in the factors. Existence of
+a geometric level three-plane on the injective branch remains open.
+[Arithmetic decomposition](manuscript/03-complexity/level-orbit-decomposition.tex) · [Lean calculation on the 24 labelings](lean/PvsNP/LabeledFiber.lean)
+
+No geometric level three-plane contains an $\mathbb F_{25}$-defined
+two-plane. Across 651 readout planes, all 4,036 eligible two-planes have
+empty completion fibers. Over $\mathbb C$ this excludes a two-plane
+defined over any quadratic number field. On $t_2=2t_1$ the seven marked
+pairs cut out by the field equations have coordinate algebra
+$\mathbb F_5\times\mathbb F_{25}^3$. For pairs of arbitrary residue
+degree on this readout plane, the rank decomposition gives an exact
+matrix test for the length of the completion fiber.
+[All readout planes](manuscript/03-complexity/quadratic-readout-orbits.tex) · [Seven-point slice and individual directions](manuscript/03-complexity/marked-quadratic-pairs.tex) · [Rank decomposition](manuscript/03-complexity/marked-rank-decomposition.tex) · [Permutation-fixed directions](manuscript/03-complexity/marked-symmetric-slice.tex)
+
+~~~sh
+python3 python/gct_marked_completion.py
+python3 python/gct_marked_quadratic_pairs.py
+python3 python/gct_quadratic_readout_orbits.py
+python3 python/gct_quadratic_marked_directions.py
+python3 python/gct_marked_direction_slice.py --msolve msolve
+~~~
+
 ~~~sh
 python3 python/gct_collision_stabilizers.py
 python3 python/gct_collision_cubic_field.py
