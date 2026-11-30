@@ -873,6 +873,30 @@ uses C++17, Python, NumPy, SymPy and python-flint. The new finite-field
 identities have executable and written evidence. The separate Lean
 star-ideal lemma takes branch certificates as inputs.
 
+The [injective-branch collision ideals](manuscript/03-complexity/injective-collision-ideals.tex)
+use the finite star-chart result and the empty special-fiber rank-drop
+locus. Nakayama's lemma applied to the determinant quotient gives a unit
+over the full integral star algebra. The [Lean ideal equality](lean/PvsNP/ReadoutPivotIdeal.lean)
+assumes a unit determinant. The [product calculation](lean/PvsNP/ReadoutResidual.lean)
+identifies the residual ring after the tagged collision has been expressed as a product.
+The identification of the coefficient graphs with the full level scheme
+is derived here in the corrected-diagonal frame. [Stacks, Nakayama's lemma](https://stacks.math.columbia.edu/tag/00DV)
+
+The [graph checker](python/gct_permanent_readout_graph.py) uses the
+[permanent coefficient generator](python/gct_permanent_plucker.py) and
+the [156-plane census](python/gct_permanent_extensions.py) to check the
+marked pair over \(t_2=2t_1\). Its nine linear equations have an
+explicit constant-multiplier identity for one. The
+[marked-direction checker](python/gct_permanent_marked_readout.py) uses
+the star cover, the known zero-readout exclusion and the
+[affine companion identities](python/gct_collision_f25_companion.py).
+The new inputs prescribe the corrected diagonal of a companion at a
+nonzero marked readout. The verifier counts the projective readout
+orbits, tests the pure permanent, and excludes each marked matrix
+by its zero star or an exact companion-ideal certificate. The
+number-field conclusion uses properness of the flag of planes
+containing a fixed projective direction.
+
 The residual proposition uses irreducibility and multidegrees of the
 universal homogeneous resultant. On a transverse section its eight
 evaluation factors give the auxiliary square. Specialization in the

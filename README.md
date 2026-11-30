@@ -26,7 +26,8 @@ all-ones $4\times4$ matrix have constant permanent? Can an algorithm
 use a decomposition of an encoded witness family to select a witness in
 polynomial time? For the first question, every such three-plane must have
 injective corrected-diagonal readout, both in characteristic five and
-over $\mathbb C$. Existence on that branch remains open.
+over $\mathbb C$. A complex three-plane would also contain no nonzero
+rational direction. Existence on that branch remains open.
 [Collision-branch theorem](manuscript/03-complexity/collision-global-projection.tex) · [Target register](SEMANTIC-PARITY.md#theorem-targets)
 
 ## Reproduce the draft
@@ -206,6 +207,22 @@ output file contains the projected polynomials and Bézout data.
 
 ~~~sh
 python3 python/gct_collision_global_replay.py --output norms.json
+~~~
+
+**The coefficient collision tests the remaining branch.** Use the
+corrected diagonal as the frame and let the six edge entries vary
+linearly in its three coordinates. Six Gram equations impose the
+quadratic level condition. Intersecting the graph of the ten cubic
+and fifteen quartic coefficients with the zero section gives exactly
+the scheme of possible three-planes. A separate marked-direction
+calculation excludes every one of the 3,918 rational level directions
+at five, including completions with extension-field coordinates.
+[Collision ideals, marked pairs and direction exclusion](manuscript/03-complexity/injective-collision-ideals.tex)
+
+~~~sh
+python3 python/gct_permanent_readout_graph.py
+python3 python/gct_permanent_readout_graph.py --emit full > /tmp/readout-graph.ms
+python3 python/gct_permanent_marked_readout.py
 ~~~
 
 ~~~sh

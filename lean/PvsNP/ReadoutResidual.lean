@@ -37,6 +37,34 @@ theorem comap_annihilator_map_quotient_eq_colon
 
 end
 
+/-- In a product of the diagonal and cross-tag coordinate rings, the
+first colon by the diagonal ideal is the kernel of projection to the cross tags. -/
+theorem product_diagonal_colon (R S : Type*) [CommRing R] [CommRing S] :
+    (⊥ : Ideal (R × S)).colon (RingHom.ker (RingHom.fst R S)) =
+      RingHom.ker (RingHom.snd R S) := by
+  rw [Submodule.bot_colon]
+  ext p
+  rw [Submodule.mem_annihilator]
+  constructor
+  · intro h
+    have he := h (0, 1) (show (0, 1) ∈ RingHom.ker (RingHom.fst R S) from rfl)
+    change p * (0, 1) = 0 at he
+    change p.2 = 0
+    simpa using congrArg Prod.snd he
+  · intro hp q hq
+    change p.2 = 0 at hp
+    change q.1 = 0 at hq
+    change p * q = 0
+    exact Prod.ext (by simp [hq]) (by simp [hp])
+
+/-- The first-colon residual ring retains the whole cross-tag factor,
+including its nilpotents and both tag orders when that factor is a product. -/
+noncomputable def productResidualEquiv (R S : Type*) [CommRing R] [CommRing S] :
+    ((R × S) ⧸ (⊥ : Ideal (R × S)).colon (RingHom.ker (RingHom.fst R S))) ≃+* S :=
+  (Ideal.quotEquivOfEq (product_diagonal_colon R S)).trans
+    (RingHom.quotientKerEquivOfRightInverse (f := RingHom.snd R S) (g := fun s ↦ (0, s))
+      fun _ ↦ rfl)
+
 /-- The first colon of a principal product by a regular factor removes that
 factor once, including when the two factors have common zeros. -/
 theorem principal_product_colon (r z : R) (hz : IsRegular z) :

@@ -1,0 +1,184 @@
+\paragraph{Collision ideals on the remaining branch.}
+There are two maps whose equalities can be tested. The corrected
+diagonal compares two directions in one level plane. The higher
+permanent coefficients compare a proposed plane with the level
+condition. Their residuals can both be computed as ideals.
+
+\begin{proposition}[Equal readouts on a level plane]
+\label{prop:unit-readout-collision}
+Let \(R\) be the full star algebra over \(k=\mathbb Z_{(5)}\),
+and let \(A\) be its corrected-diagonal matrix in the normalized
+star frame. For a pair of directions \(u,u+w\) the following hold
+in \(R[u,w]\), and after every change of base:
+\[
+             (Aw)=(w),\qquad (Aw):(w)=(1).
+\]
+Thus the equal-readout scheme is the diagonal and its first-colon
+residual is empty, including on infinitesimal families.
+\end{proposition}
+\begin{proof}
+The star algebra is finite over \(k\) by
+Section~\ref{sec:gct-path}. Write \(D=\det A\). By
+Theorem~\ref{thm:global-quadratic-empty} the special fiber of
+\(R/(D)\) has no geometric points, so its coordinate ring is zero.
+The finite \(k\)-module \(R/(D)\) therefore vanishes by Nakayama's
+lemma \cite{stacksNakayama}. Hence \(D\) is a unit in \(R\).
+In the polynomial ring, every entry of \(Aw\) lies in \((w)\),
+and \(w=D^{-1}\operatorname{adj}(A)(Aw)\) gives the reverse
+inclusion. An ideal colon itself is the unit ideal. The inverse
+matrix maps to an inverse after any base change.
+\end{proof}
+
+\begin{proposition}[A collision ideal for existence of a plane]
+\label{prop:injective-coefficient-collision}
+Use the first three components \(t=(t_0,t_1,t_2)\) of the corrected
+diagonal as coordinates, and write
+\(Zt=(t_0,t_1,t_2,-t_0-t_1-t_2)^{\mathsf T}\).
+Let \(C\) be a \(6\times3\) matrix of edge coefficients. On the affine
+scheme \(Q\) defined by the six entries on and above the diagonal of
+\[
+                 C^{\mathsf T}G_E C-Z^{\mathsf T}Z=0
+\]
+let \(F(C)\) denote the ten cubic and fifteen quartic coefficients
+of the permanent pencil below. Then the full level scheme \(Y\)
+over \(k\) is the intersection of the graphs of \(F\) and zero over
+\(Q\). The off-diagonal residual of the tagged union of these graphs
+is \(Y\sqcup Y\) scheme-theoretically.
+\end{proposition}
+\begin{proof}
+Let \(x=Ct\), \(s=\sum_e x_e\), and let \(\Gamma\) be the
+vertex-edge incidence matrix. Build a symmetric direction \(B_C(t)\)
+with edges \(x\) and diagonal
+\[
+                 Zt-2\Gamma x+(s/2)\mathbf1 .
+\]
+Its entry sum is zero and its corrected diagonal is \(Zt\).
+Consequently this frame defines a rank-three direct summand over
+any \(k\)-algebra. Conversely, Proposition~\ref{prop:unit-readout-collision}
+makes the corrected-diagonal projection of the universal level plane
+an isomorphism. Expressing its six edge coordinates in that frame
+recovers a unique \(C\). These constructions are inverse on families.
+The quadratic coefficient of \(\operatorname{per}(J_4+B_C(t))-24\)
+is \(t^{\mathsf T}(C^{\mathsf T}G_EC-Z^{\mathsf T}Z)t\), by the
+orthogonal decomposition in Section~\ref{sec:gct-path}. Since two
+is a unit, its coefficients generate the six Gram equations. Thus
+on \(Q\) the level ideal is exactly \((F_1,\ldots,F_{25})\).
+
+Write \(S=\Gamma(Q,\mathcal O_Q)\) and \(B=S/(F_1,\ldots,F_{25})\).
+In \(S[y_1,\ldots,y_{25}]\) the two graph ideals are
+\((y_i-F_i)_i\) and \((y_i)_i\). Quotienting by their sum gives
+\(B\). To take a self-collision, use two tagged copies of \(Q\)
+with maps \(C\mapsto(C,F(C))\) and \(C\mapsto(C,0)\).
+Retaining \(C\) in both maps forces the two input matrices to
+agree. The two equal-tag blocks have ring \(S\) each, and the two
+ordered cross-tag blocks have ring \(B\) each. In the resulting
+product \((S\times S)\times(B\times B)\), the diagonal ideal is
+\(0\times(B\times B)\). Its annihilator is \((S\times S)\times0\),
+so the first-colon residual has ring \(B\times B\). This computes
+the ideal and preserves any nilpotent structure of \(Y\).
+\end{proof}
+
+\paragraph{Restricting the coefficient ideal to two columns.}
+Fix the corrected-diagonal hyperplane \(H\) given by \(t_2=2t_1\).
+Use the basis \((1,0,0),(0,1,2)\) of \(H\), completed by
+\((0,0,1)\). Every plane represented by \(C\) restricts to a
+unique pair on \(H\). The permanent on this pair gives twelve
+equations in its twelve edge entries. For a pair satisfying those
+equations let \(v\) be the six unknown edge entries of the third
+column. The nine coefficients linear in the third pencil parameter
+give an affine linear system \(M v+h=0\). Any nonzero seven-row minor
+of \([M\mid h]\) excludes the pair over every extension field.
+On a chart with an invertible six-row minor of \(M\), those rows
+recover \(v\) by Cramer's rule. The three unused linear conditions
+and the ten coefficients of third-parameter degree at least two
+then test a full completion. Where the rank is smaller, the
+linear system and the ten higher coefficients still give the
+completion ideal with \(v\) retained.
+
+Over \(\mathbb F_5\), the complete census in
+Section~\ref{sec:gct-extension} gives 156 level two-planes. Their
+corrected-diagonal readouts all have rank two, and precisely one
+has image \(H\). In edge order \(01,02,03,12,13,23\), the unique
+normalized columns of this pair are
+\[
+        (0,2,0,0,0,3)^{\mathsf T},\qquad
+        (4,1,3,4,4,0)^{\mathsf T}.
+\]
+The verifier obtains \(\operatorname{rank} M=6\). Order the rows by
+total degree \(d=2,3,4\), and within each degree by increasing
+\(j\) in the coefficient of \(s^{d-1-j}t^j w\). Rows numbered
+\(1,2,3,4,5,7,9\) of \([M\mid h]\) have determinant \(3\) modulo
+five. Thus this pair cannot extend even over \(\overline{\mathbb F}_5\).
+In the same order, the multipliers \(1,2,3,2,2,0,1,0,3\) give an
+identity for one among the nine affine linear equations.
+This computation tests every rational pair over \(H\). Pairs with
+extension-field coordinates remain part of the same twelve-variable
+ideal.
+
+\begin{theorem}[Exclusion of every rational marked direction]
+\label{thm:rational-marked-readout}
+No geometric symmetric level three-plane at \(J_4\) in characteristic
+five contains an \(\mathbb F_5\)-rational projective direction.
+Over \(\mathbb C\), no such plane contains a projective direction
+defined over a number field having a residue-degree-one place above
+five. In particular it contains no nonzero rational direction.
+\end{theorem}
+\begin{proof}
+For a nonzero readout of an \(\mathbb F_5\)-rational projective
+direction, normalize the
+readout to a vector \(r\) by vertex permutation and scalar
+multiplication. Fixing that vector fixes the scalar on the marked
+matrix \(B\). Its six edges now determine its ordinary diagonal by
+the reconstruction formula above. Readouts up to scale form the
+31 points of \(\mathbb P^2(\mathbb F_5)\). The second column of
+the table counts them by vertex orbit. In each indicated slice
+the third column counts all six-edge tuples over \(\mathbb F_5\)
+for which \(\operatorname{per}(J_4+sB)=24\) identically. The pencil
+has degree at most four, so its values at all five field elements
+determine it as a polynomial.
+The last four columns partition those tuples by the certificate
+used to exclude a completion.
+\[
+\begin{array}{c|r|r|rrrr}
+  r & \# [r] & \# B & \text{star} & \text{linear} &
+           \text{degree }\le4 & \text{unit basis}\\ \hline
+ (0,0,1,4)&6&160&4&0&152&4\\
+ (0,1,1,3)&12&123&2&0&120&1\\
+ (1,1,1,2)&4&150&0&3&147&0\\
+ (1,1,4,4)&3&148&8&0&136&4\\
+ (1,2,3,4)&6&69&0&0&66&3
+\end{array}
+\]
+Indeed the star-chart cover of Section~\ref{sec:gct-path} excludes a
+nonzero direction with all three edges of a vertex star zero.
+For every other \(B\), a level plane containing it would have an
+isomorphism onto the three-dimensional corrected-diagonal space.
+Thus for every prescribed \(z\) independent of \(r\) it would contain
+a companion \(X\) with corrected diagonal \(z\). The six unknown
+edges of \(X\) must make all the coefficients of
+\(\operatorname{per}(J_4+sB+tX)-24\) vanish.
+It suffices to find one choice of \(z\) with an empty companion
+scheme. The three coefficients linear in \(t\) give an affine
+system in those edges. An inconsistency gives the linear
+certificate in the table. At rank three there remain three free
+variables. In the degree-four column, multiples of the remaining
+equations give a polynomial identity for one of total product degree
+at most four. The remaining twelve marked cases have a companion
+system with reduced Gr\"obner basis \([1]\).
+All these identities exclude the companion over every extension.
+
+Weighting the third column by the orbit sizes gives 3,894 directions.
+The 24 rational pure directions with zero readout are already
+excluded by Proposition~\ref{prop:rational-kernel-exclusion}. This
+accounts for all 3,918 rational level directions.
+
+For the number-field assertion, let \(v\mid5\) have residue field
+\(\mathbb F_5\), and extend the given projective direction over the
+valuation ring \(\mathcal O_{K,v}\). Its special point is an
+\(\mathbb F_5\)-rational projective direction. The flag of level
+three-planes containing that section is closed in the relative
+Grassmannian and proper over the valuation ring. A geometric generic
+plane would force a geometric special plane containing that point,
+contrary to the exclusion just proved. The argument includes planes
+defined after further field extension.
+\end{proof}

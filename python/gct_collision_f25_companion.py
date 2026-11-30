@@ -145,10 +145,20 @@ def companion_certificate(edges, star_index=1):
     if star_index not in (1, 2):
         raise ValueError("the companion must have star 02 or 03")
     kernel = kernel_matrix(edges)
+    return affine_companion_certificate(kernel, lambda x: companion_matrices(x, star_index))
+
+
+def affine_companion_certificate(marked, matrices):
+    """Test a six-parameter affine-linear matrix family against a fixed level direction.
+
+    The matrix entries use the module's F25 encoding; prime-field entries also
+    work. The callable maps a batch of six coordinates to companion matrices.
+    A returned identity excludes all geometric points of this affine family.
+    """
     initial = np.vstack((np.zeros(6, dtype=np.int64), np.eye(6, dtype=np.int64)))
-    samples = pencil_coefficients(kernel, companion_matrices(initial, star_index))
+    samples = pencil_coefficients(marked, matrices(initial))
     if any(np.any(samples[i, 0]) for i in (1, 2, 3, 4)):
-        raise ValueError("the supplied kernel direction is not level")
+        raise ValueError("the supplied marked direction is not level")
     polar = np.array([samples[i, 1] for i in (1, 2, 3)])
     slopes = ADD[polar[:, 1:], NEG[polar[:, :1]]]
     rhs = NEG[polar[:, 0]]
@@ -169,7 +179,7 @@ def companion_certificate(edges, star_index=1):
     for i, pivot in enumerate(pivots):
         entries[:, pivot] = ADD[reduced[i, 6], NEG[field_sum(ADD, (MUL[reduced[i, j], entries[:, j]]
                                                                   for j in free))]]
-    values = pencil_coefficients(kernel, companion_matrices(entries, star_index))
+    values = pencil_coefficients(marked, matrices(entries))
     assert all(not np.any(values[i, 1]) for i in (1, 2, 3))
     rows = [((i, j), h) for i, j in PENCIL_POWERS if j >= 2
             for h, exponent in enumerate(NODES) if sum(exponent) <= 4-j]
