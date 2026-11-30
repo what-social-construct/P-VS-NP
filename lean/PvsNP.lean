@@ -15,6 +15,7 @@ public import PvsNP.IncidenceObservations
 public import PvsNP.InvariantClosure
 public import PvsNP.LabeledFiber
 public import PvsNP.LevelSetExtension
+public import PvsNP.LocalPowerStabilization
 public import PvsNP.OrbitClosureSeparation
 public import PvsNP.OrientationContact
 public import PvsNP.OrientationDescent

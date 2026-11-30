@@ -111,15 +111,11 @@ def first_column_polars(left, readouts):
     return polars
 
 
-def marked_pairs(left, right, readouts=MARKED, polars=None):
-    """Match mixed polars and impose the remaining binary pencil equations."""
-    if polars is None:
-        polars = first_column_polars(left, readouts)
+def polar_pair_batches(right, polars):
+    """Yield index pairs passing all three mixed polar equations, with intermediate counts."""
     real = (right % 5).T.astype(np.float32)
     imag = (right // 5).T.astype(np.float32)
-    counts = np.zeros(3, dtype=np.int64)
-    pairs = []
-    for start in range(0, len(left), 32):
+    for start in range(0, len(polars[0]), 32):
         block = polars[0][start:start+32]
         a = (block[:, :6] % 5).astype(np.float32)
         b = (block[:, :6] // 5).astype(np.float32)
@@ -129,14 +125,25 @@ def marked_pairs(left, right, readouts=MARKED, polars=None):
         imag_value = (a @ imag + b @ real).astype(np.int16) + block[:, 6, None] // 5
         i, j = np.nonzero((real_value % 5 == 0) & (imag_value % 5 == 0))
         i += start
-        counts[0] += len(i)
+        counts = [len(i)]
         for k in (1, 2):
             value = polars[k][i, 6].copy()
             for h in range(6):
                 value = ADD[value, MUL[polars[k][i, h], right[j, h]]]
             i, j = i[value == 0], j[value == 0]
-            counts[k] += len(i)
+            counts.append(len(i))
 
+        yield i, j, counts
+
+
+def marked_pairs(left, right, readouts=MARKED, polars=None):
+    """Match mixed polars and impose the remaining binary pencil equations."""
+    if polars is None:
+        polars = first_column_polars(left, readouts)
+    counts = np.zeros(3, dtype=np.int64)
+    pairs = []
+    for i, j, batch_counts in polar_pair_batches(right, polars):
+        counts += batch_counts
         x, y = matrices(left[i], readouts[0]), matrices(right[j], readouts[1])
         for scalar in (1, 2, 3):
             direction = ADD[x, MUL[scalar, y]]
@@ -230,12 +237,10 @@ def higher_unit_ideal(reduced, pivots, evaluate):
     return list(basis) == [1]
 
 
-def completion_profile(left, right, readouts=MARKED):
-    """Test one fixed pair over the algebraic closure, returning rank and certificate kind."""
-    x = matrices(left[None, :], readouts[0])[0]
-    y = matrices(right[None, :], readouts[1])[0]
+def classify_completion(evaluate, check_marked_coefficient=False):
+    """Classify a ternary coefficient system in six affine third-column coordinates over F25."""
     samples = np.vstack((np.zeros(6, dtype=int), np.eye(6, dtype=int)))
-    values = coefficients_at_pair(x, y, matrices(samples, readouts[2]))
+    values = evaluate(samples)
     assert all(np.all(v == (4 if powers == (0, 0, 0) else 0))
                for powers, v in values.items() if powers[2] == 0)
     raw = np.stack([values[d-1-j, j, 1] for d in (2, 3, 4) for j in range(d)])
@@ -245,20 +250,27 @@ def completion_profile(left, right, readouts=MARKED):
     if np.any(reduced[rank:, 6]):
         return rank, "inconsistent"
     if rank < 6:
-        def evaluate(edges):
-            return coefficients_at_pair(x, y, matrices(edges, readouts[2]))
         if higher_unit_ideal(reduced, pivots, evaluate):
             return rank, "unit"
         return rank, "survives"
 
-    third = matrices(reduced[:6, 6].reshape(1, 6), readouts[2])
-    values = coefficients_at_pair(x, y, third)
+    values = evaluate(reduced[:6, 6].reshape(1, 6))
     assert all(v[0] == 0 for powers, v in values.items() if powers[2] == 1)
-    if readouts == MARKED:
+    if check_marked_coefficient:
         assert values[0, 2, 2][0] == 1
     if any(v[0] for powers, v in values.items() if powers[2] >= 2):
         return rank, "higher"
     return rank, "survives"
+
+
+def completion_profile(left, right, readouts=MARKED):
+    """Test one fixed pair over the algebraic closure, returning rank and certificate kind."""
+    x = matrices(left[None, :], readouts[0])[0]
+    y = matrices(right[None, :], readouts[1])[0]
+    def evaluate(edges):
+        return coefficients_at_pair(x, y, matrices(edges, readouts[2]))
+
+    return classify_completion(evaluate, check_marked_coefficient=(readouts == MARKED))
 
 
 # Chosen frames (two spanning columns and a complement) for the five rational

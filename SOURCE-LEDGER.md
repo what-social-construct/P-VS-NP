@@ -928,6 +928,37 @@ result computes cycles on regular group labels. Grouping the
 Artin factors uses the actual action on the level scheme.
 [Eigencharts](python/gct_marked_direction_slice.py) · [Plane and twist exclusions](manuscript/03-complexity/gct-extension.tex) · [Group lemma](lean/PvsNP/LabeledFiber.lean) · [Arithmetic decomposition](manuscript/03-complexity/level-orbit-decomposition.tex) · [Stacks, Artinian rings](https://stacks.math.columbia.edu/tag/00J4) · [Stacks, étale schemes over a field](https://stacks.math.columbia.edu/tag/03QR)
 
+The marked rational-direction calculation retains a free geometric second
+column on each of the six rational readout lines in the fixed $H$.
+Lexicographic bases separate the eleven closed points, with two distinct
+cubic factors in each length-24 fiber. The fixed-point Jacobian tests
+the original equations with the transposition constraints. To recover
+unrestricted multiplicities, the local checker lifts the pivot edges
+in free formal coordinates and computes the truncated local dimensions.
+A zero next Hilbert layer kills that ideal power by Nakayama. The
+length-584 summand uses these local lengths and the earlier marked
+quadratic-field census. [Rational directions](python/gct_marked_rational_subline.py) · [Local calculation](python/gct_marked_pair_local_algebras.py) · [Local stopping criterion](lean/PvsNP/LocalPowerStabilization.lean) · [Stacks, Nakayama](https://stacks.math.columbia.edu/tag/00DV)
+
+The degree-24 pure direction projection uses the leading forms already
+checked for the transposition family. Two univariate eliminants at
+closed base points of degrees two and three give the permutations used
+in the monodromy proof. The proof of geometric monodromy uses the
+exact sequence for the constant field. Connectedness of the special
+ordering cover over a regular base gives the characteristic-zero result.
+The determinant on the three-plane scheme uses the earlier exclusion
+for a prescribed rational projective readout. Restricting the degree-24 cover to a graph in the base gives the linear-factor criterion. Bertini applied to the ordering cover gives the same geometric group for the general graph, while the marked-readout theorem excludes each of six linear families of graphs. Separate fibers of types $(1,3,3,17)$ and $(2,22)$ control irreducibility on a three-parameter graph family. On the eligible graph $x=b,\ p=c,\ q=a-b$, three further fibers of types $(24),(1,23),(3,5,16)$ give geometric monodromy $S_{24}$. [Executable fibers](python/gct_marked_pure_monodromy.py) · [Derivation](manuscript/03-complexity/marked-pure-monodromy.tex) · [Stacks, finite étale covers and fundamental groups](https://stacks.math.columbia.edu/tag/0BQ8) · [Stacks, fundamental group over a field](https://stacks.math.columbia.edu/tag/0BTX) · [Stacks, Bertini irreducibility](https://stacks.math.columbia.edu/tag/0G4C)
+
+The quadratic-field vertex-quotient calculation tests the actual
+three-plane frame. For each conjugacy class it descends the edge and
+readout coordinates to the fixed space of inverse relabeling followed by
+25th power. Exact binary and ternary permanent tests exclude all frames.
+The local algebra of a vertex orbit of a plane is recovered from its
+quotient local algebra by finite étale lifting. The orbit polynomial
+and Frobenius component count are derived for the full quotient algebra
+here. The 72-point specialization applies to the full level scheme;
+the earlier common-line quotient concerned kernel directions.
+[Twisted three-plane checker](python/gct_level_quadratic_quotient.py) · [Quotient proof](manuscript/03-complexity/level-orbit-decomposition.tex) · [Stacks, henselian étale algebras](https://stacks.math.columbia.edu/tag/04GK)
+
 The residual proposition uses irreducibility and multidegrees of the
 universal homogeneous resultant. On a transverse section its eight
 evaluation factors give the auxiliary square. Specialization in the
@@ -1018,9 +1049,11 @@ The [degree-seven obstruction data](gct_permanent_star_span_degree7.dual.gz)
 stores 20 low-degree pairings obtained by exact invariant elimination.
 The checker independently verifies the identity pairing matrix and all
 98,336 weight-zero row products of the original Fourier generators.
-The written rank argument uses the 27-dimensional span of one and the
-selected degree-at-most-two orbit sums inside the 39-dimensional
-low-degree invariant space.
+The inverse Fourier substitution gives the full pairing on one and the 26
+selected low-degree orbit sums. Row reduction modulo five gives rank 20.
+Consequently a proposed span with at most nineteen elements has a generator
+identity of product degree at least eight. The closure checker accepts up to
+eleven classes for the current quadratic-quotient exclusion criterion.
 
 The Homotopical Encryption local repository was reviewed at
 `1ed8d55b67f266414cb7b1c55858f8b5566d4013`. Its Paper 3

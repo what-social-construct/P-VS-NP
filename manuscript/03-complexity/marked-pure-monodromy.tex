@@ -1,0 +1,379 @@
+\paragraph{Irreducibility of the full pure direction scheme.}
+A pure mark is a projective tangent direction \(B\) satisfying
+\(\operatorname{per}(J_4+sB)=24\) identically in \(s\).
+Let \(X\subset\mathbb P^8\) be the scheme of all such marks.
+In the full symmetric tangent space write the readout and edges as
+\[
+  (a+c,a-c,b,-2a-b),\qquad (x,u+p,v+q,u-p,v-q,w).
+\]
+Together these are nine independent coordinates, since two is
+invertible and the ordinary diagonal is recovered from the readout
+and edges. For the transposition \(\tau=(01)\), setting
+\(c=p=q=0\) gives the positive eigenspace with coordinates
+\[
+         (a,a,b,-2a-b),\qquad (x,u,v,u,v,w).
+\]
+These give homogeneous coordinates \([a:b:x:u:v:w]\) on its
+projective eigenspace. Denote by \(X^+\) the subscheme cut out
+there by the pure coefficients \(q_2,q_3,q_4\).
+
+\begin{theorem}[Monodromy of the full pure direction scheme]
+\label{thm:transposition-pure-monodromy}
+The projection \(X\to\mathbb P^5\) onto \([a:b:x:c:p:q]\) is finite
+flat of degree 24 over \(\mathbb Z_{(5)}\). At five and over \(\mathbb C\),
+its geometric monodromy on the 24 generic sheets is \(S_{24}\).
+The same holds for the positive surface \(X^+\to\mathbb P^2\)
+above \(c=p=q=0\) and its curve above the line \(b=a\).
+\end{theorem}
+\begin{proof}
+First put \(k=\mathbb F_5\) and \(D=(a,b,x,c,p,q)\). At \(D=0\)
+the leading-ideal
+calculation following Theorem~\ref{thm:transposition-marked-readout}
+shows that \(q_2,q_3,q_4\) have only the origin in \(u,v,w\).
+Thus the three forms together with the six coordinates \(D\) are
+a homogeneous system of parameters in the nine-variable polynomial
+ring, hence a regular sequence. Write \(S=k[D,u,v,w]/(q_2,q_3,q_4)\).
+The quotient \(S/(D)\) has Hilbert series
+\((1-t^2)(1-t^3)(1-t^4)/(1-t)^3\) and length 24. Lift a homogeneous
+basis of this quotient to \(S\). It generates \(S\) over \(k[D]\)
+by induction on degree. The Hilbert series of the corresponding
+graded free module equals that of \(S\), by the regular-sequence
+formula. Thus these lifts form a free basis.
+
+The same homogeneous lifts freely generate the graded algebra over
+\(\mathbb Z_{(5)}[D]\). Indeed, in each degree the proposed map
+surjects modulo five, so Nakayama's lemma gives surjectivity.
+Over \(\mathbb Q\) the three forms have no projective zero with
+\(D=0\), since that closed incidence is projective and its
+geometric special fiber is empty. The regular-sequence Hilbert
+series over \(\mathbb Q\) therefore equals the one over \(k\). In
+each degree the kernel of the surjection has rank zero inside a
+free \(\mathbb Z_{(5)}\)-module, so it vanishes. This gives a finite
+graded free presentation. On projective coordinate charts the shifts
+become trivial, giving the asserted finite flat cover. Restricting
+to the two indicated linear subspaces preserves its rank.
+
+Now work on \(a=b=1,\ c=p=q=0\) at five. The following two closed points on
+the \(x\)-line have separable fibers. The middle column lists the
+residue degrees over \(k\), and the last lists the cycle lengths of
+Frobenius over the base point's residue field.
+\[
+\begin{array}{l|l|l}
+\text{base equation}&\text{absolute degrees}&\text{relative degrees}\\ \hline
+x^2-2 &48&24\\
+x^3+x^2-2x+1 &3,3,3,6,57&1,1,1,2,19
+\end{array}
+\]
+For the calculation, adjoin the indicated irreducible base equation
+to the three pure forms. In lexicographic order \(u,v,x,w\) both
+ideals have leading monomials \(u,v,x,w^N\), with \(N=48,72\)
+respectively. In each case the eliminant in \(w\) is squarefree.
+Its factorization gives the middle column, and dividing by the base
+degree gives the last. The checker prints the actual irreducible
+polynomials with its \texttt{--show-factors} option.
+
+Take the open part of the projective base over which the cover is
+\'etale, or its intersection with either indicated linear subspace.
+All three opens contain the two points, since the cover is finite flat and their geometric fibers
+are reduced. Functoriality for finite \'etale covers realizes each
+Frobenius permutation in the arithmetic monodromy group
+\cite{stacksFiniteEtaleMonodromy}. The 24-cycle gives transitivity.
+Powers of the second permutation give a 19-cycle and a single
+transposition. In a nontrivial block system both the number of
+blocks and their common size would be at most 12. A 19-cycle would
+then fix every block and act trivially within each, which is
+impossible. The action is primitive. Draw an edge between the two
+letters of each conjugate of the transposition. The connected
+components of this graph are blocks, so the graph is connected.
+Transpositions along its edges generate \(S_{24}\).
+
+The quotient by the geometric monodromy group is cyclic because
+it is a finite quotient of the Galois group of the constant field
+\cite{stacksArithmeticPiOne}. Any cyclic quotient of \(S_{24}\) has
+order at most two, since the conjugate transpositions generate it.
+The degree-two Frobenius has trivial image in such a constant
+quotient. Yet its 24-cycle is odd. The geometric group contains
+the commutator \(A_{24}\) and this odd element, proving equality
+with \(S_{24}\).
+
+For characteristic zero take the \'etale open of the finite flat
+cover over \(\mathbb Z_{(5)}\), on each of the three projective bases. The
+scheme of all orderings of the 24 sheets is finite \'etale over
+this open. Its special fiber is geometrically connected by the
+group computation. After base change to any number field's
+valuation ring at a place above five, the base open is regular and
+integral. The ordering scheme is regular as well, so its connected
+components are integral and open and closed. Each component maps
+onto the base, since its nonempty image is open by flatness and
+closed by finiteness. The connected special fiber forces a single
+component, and its generic open is integral. Any disconnection of
+the ordering scheme over \(\overline{\mathbb Q}\) would descend to
+a finite number field. This proves geometric connectedness of the
+generic ordering scheme and hence monodromy \(S_{24}\), also after
+extending algebraically closed fields to \(\mathbb C\).
+\end{proof}
+
+\begin{corollary}[Components of the projectively fixed pure marks]
+\label{cor:transposition-pure-integral}
+At five and over \(\mathbb Q\), the full projective pure direction
+scheme \(X\) is a geometrically integral fivefold of degree 24.
+Its subscheme of directions fixed projectively by \((01)\) is the
+disjoint union of a geometrically integral degree-24 surface and
+four rational double points. The section
+\(b=a\) of the surface is a geometrically integral degree-24 curve.
+\end{corollary}
+\begin{proof}
+For each of the three covers geometric transitivity gives a field as the
+generic algebra over the geometric base. Flatness embeds the algebra
+over each nonempty affine base chart into that field, giving geometric
+integrality throughout. The projective degrees follow from the three
+homogeneous equations of degrees \(2,3,4\).
+
+Since two is invertible, the projective fixed scheme of the
+involution is the disjoint union of its two projective eigenspaces.
+In an eigenbasis the equalizer equations are all mixed products of
+positive and negative coordinates. On the negative eigenspace the
+readout is \((a,-a,0,0)\) and the edges are \((0,u,v,-u,-v,0)\).
+The only nonzero pure forms are
+\[
+          -2a^2+8(u^2+uv+v^2),\qquad 4u^2v^2 .
+\]
+There is no point at \(a=0\). At \(a=1\) the supports are
+\((u,v)=(\pm 1/2,0),(0,\pm 1/2)\). Where \(u\) is a unit
+one has \(v^2=0\), and the quadratic fixes \(u+v/2\) at the
+chosen root of \(4t^2=1\) in the local ring. Thus that local
+algebra is \(k[v]/(v^2)\), with \(k\) the ground field. Interchanging
+\(u,v\) gives the other two factors.
+\end{proof}
+
+\begin{proposition}[Which pure transposition marks extend]
+\label{prop:transposition-mark-determinant}
+On the full level scheme \(Y\) over \(\mathbb Z_{(5)}\), the incidence
+of level three-planes with a projectively \((01)\)-fixed marked
+direction is isomorphic to the closed subscheme
+\[
+ V_Y(\det P),\qquad
+ P=\begin{pmatrix}1&-1&0\\ \multicolumn{3}{c}{C_{02}-C_{12}}\\
+                           \multicolumn{3}{c}{C_{03}-C_{13}}\end{pmatrix},
+\]
+where \(C_{ij}\) denotes the three-entry edge row of the universal
+readout graph. Each geometric level three-plane has at most one
+such direction.
+\end{proposition}
+\begin{proof}
+The four negative supports have rational projective readout and are
+excluded at five by Theorem~\ref{thm:transposition-marked-readout}.
+Properness of the negative marked incidence excludes its generic
+fiber as well. A positive mark with readout \(t\) is exactly a
+projective solution of \(Pt=0\). Its first row imposes equality
+of the first two readout entries, and the other rows impose the
+two edge equalities. Together they give equality of the first two
+ordinary diagonal entries by the reconstruction formula.
+
+At a geometric level three-plane, a kernel of dimension at least
+two would project onto the entire positive readout plane
+\(t_0=t_1\), since the readout is an isomorphism on the plane.
+It would include a fixed mark with the rational projective readout
+\([1:1:1:-3]\), contrary to Theorem~\ref{thm:transposition-marked-readout}
+at five and by the same proper specialization in characteristic zero.
+Thus the opens where \(P\) has an invertible two-row, two-column
+minor cover \(Y\). There the two pivot rows solve for the pivot
+coordinates of \(t\) in terms of its remaining coordinate, which
+can be normalized to one on the projective kernel. The last
+equation is \(\det P\) divided by the unit pivot minor, up to sign.
+Projection therefore identifies the marked incidence with the
+stated determinantal subscheme on each open. These identifications
+agree since they invert the same projection.
+\end{proof}
+The entire integral curve \(b=a\) has empty completion incidence
+at five and over \(\mathbb C\). On \(a\ne0\) this follows from its
+rational projective readout \([1:1:1:-3]\), and at \(a=0\) the
+readout vanishes. On the rest of the pure surface, any mark
+yielding a three-plane must occur in the finite determinantal
+incidence above. Its emptiness remains open.
+
+\begin{proposition}[A degree-24 linear-factor test for a level three-plane]
+\label{prop:pure-plane-linear-factor}
+Let \(k\) be a field over \(\mathbb Z_{(5)}\). Choose three homogeneous
+linear forms in \(a,b,c\) over \(k\) and let \(\Pi\subset\mathbb P^5_k\)
+be their graph in the coordinates \(x,p,q\). On \(a=1\), put
+\(K=k(b,c)\), substitute the chosen forms in \(q_2,q_3,q_4\), and set
+\[
+ A_\Pi=K[u,v,w]/(q_2,q_3,q_4).
+\]
+For independent indeterminates \(\lambda_1,\lambda_2,\lambda_3\)
+write \(K'=K(\lambda_1,\lambda_2,\lambda_3)\) and form the monic
+polynomial
+\[
+ N_\Pi(T)=\det\!\left(TI_{24}-
+   m_{\lambda_1u+\lambda_2v+\lambda_3w}\mid A_\Pi\otimes_K K'\right).
+\]
+Here \(m\) denotes multiplication in the indicated algebra. There
+is a \(k\)-defined level three-plane at \(J_4\) if and only if some
+choice of the nine coefficients of these forms gives a linear
+factor of \(N_\Pi(T)\) over \(K'\). For fixed \(\Pi\), its distinct
+linear factors correspond bijectively to the level three-planes
+projecting to \(\Pi\), including when the generic fiber is nonreduced.
+\end{proposition}
+\begin{proof}
+The projectivization of a level three-plane is a linear
+\(\mathbb P^2\) in \(X\). The projection center is disjoint from
+\(X\), so the restriction to this plane is a linear isomorphism
+onto its image. The corrected diagonal is an isomorphism on the
+underlying three-dimensional vector space by
+Proposition~\ref{prop:unit-readout-collision}. Its independent
+coordinates are \(a,b,c\). Thus the image plane is the graph of
+a unique choice of the three linear forms.
+
+Conversely let \(X_\Pi=X\times_{\mathbb P^5}\Pi\). A \(K\)-algebra
+map \(A_\Pi\to K\) is a section of \(X_\Pi\) over the generic
+point of \(\Pi\). It extends uniquely to a section over \(\Pi\).
+Indeed on an affine normal chart \(\operatorname{Spec} R\subset\Pi\)
+the finite coordinate algebra is integral over \(R\), so its image
+in \(K\) lies in \(R\). These extensions agree on overlaps. Since
+the projection is given by linear forms without a base point,
+\(\mathcal O_X(1)\) is the pullback of \(\mathcal O_{\mathbb P^5}(1)\).
+The section into \(X\subset\mathbb P^8\) therefore has coordinates
+in \(H^0(\Pi,\mathcal O_\Pi(1))\). Its image is a linear plane,
+and its affine cone is a level three-plane.
+
+Finally \(A_\Pi\) has dimension 24 by the finite flat projection.
+Over \(\bar K\) its local Artin factors are indexed by the
+distinct geometric points \(y=(u_y,v_y,w_y)\). On each factor
+multiplication by \(\lambda_1u+\lambda_2v+\lambda_3w\) differs from
+the scalar \(\lambda_1u_y+\lambda_2v_y+\lambda_3w_y\) by a nilpotent.
+Consequently these linear forms are the roots of \(N_\Pi\), with
+multiplicities equal to the respective local lengths. The independent
+\(\lambda_i\) distinguish the points. A root lies in \(K'\) exactly
+when all three coordinates of its point lie in \(K\), since
+\(\bar K[\lambda_1,\lambda_2,\lambda_3]\cap K'=K[\lambda_1,\lambda_2,\lambda_3]\)
+inside \(\bar K(\lambda_1,\lambda_2,\lambda_3)\). This argument also
+covers inseparable residue extensions. The distinct \(K'\)-rational
+roots thus give precisely the \(K\)-algebra maps used above.
+\end{proof}
+
+For a geometrically general choice of the nine coefficients, the
+restricted cover itself has geometric monodromy \(S_{24}\), and
+\(N_\Pi\) is irreducible of degree 24. Indeed, over the algebraic
+closure consider the connected scheme of orderings over the \'etale
+open in \(\mathbb P^5\). It is smooth and irreducible, and finite
+\'etale over its image open. Successively intersect it with the
+pullbacks of three general hyperplanes. Bertini irreducibility
+applies at each step \cite{stacksBertiniMorphism}, since the linear system
+is basepoint-free, and two independent hyperplanes meeting the
+image open cut in codimension two by finite \'etaleness. A further
+hyperplane can avoid a chosen component of that intersection.
+The image has dimension at least three before the last cut. Thus the
+ordering scheme over the general plane remains irreducible. Equivalently,
+its monodromy still acts as the full symmetric group, and the
+distinct roots associated to the 24 sheets form a single orbit.
+The planes that are graphs over the readout coordinates form a dense
+open chart of the Grassmannian. This generic statement leaves the
+exceptional graphs in Proposition~\ref{prop:pure-plane-linear-factor}
+to be decided.
+
+There are explicit excluded families among these nine-parameter
+graphs. For any \([a_0:b_0]\in\mathbb P^1(\mathbb F_5)\), impose
+\(p(a_0,b_0,0)=q(a_0,b_0,0)=0\) on the forms of the base plane.
+These are two independent linear conditions on its parameters.
+Over that readout every lift is fixed by \((01)\), because
+\(c=p=q=0\), and its projective corrected readout is rational.
+Theorem~\ref{thm:transposition-marked-readout} excludes every such
+mark from a level three-plane. By
+Proposition~\ref{prop:pure-plane-linear-factor}, the restricted
+polynomial has no linear factor over the geometric function field
+with the auxiliary indeterminates. This excludes six
+seven-dimensional linear families at five, with \(x\) unrestricted.
+For example \(x=b,\ p=c,\ q=a-b\) is excluded by \([a_0:b_0]=[1:1]\).
+Over \(\mathbb C\) the same argument applies at every rational slope
+by the number-field assertion of the marked-readout theorem.
+
+\begin{corollary}[A three-parameter family of irreducible graph restrictions]
+\label{cor:pure-plane-factor-exclusion}
+At five and over \(\mathbb C\), all graph planes
+\[
+       x=a-b+\alpha c,\qquad p=\beta c,\qquad q=\gamma c
+\]
+give an irreducible degree-24 polynomial \(N_\Pi(T)\) in the test of
+Proposition~\ref{prop:pure-plane-linear-factor} over the geometric
+base function field with the three auxiliary indeterminates. The
+scalars \(\alpha,\beta,\gamma\) are arbitrary, and in particular
+\(x=a-b,\ p=q=0\) gives one explicit graph with this property.
+\end{corollary}
+\begin{proof}
+All these planes contain the projective line \(\Lambda\) given by
+\(c=p=q=0,\ x=a-b\). At five set \(a=1\), so \(b=1-x\).
+The fibers at \(x=0,-1\) are separable. Their factor degrees in \(w\)
+are \((1,3,3,17)\) and \((2,22)\), by the same lexicographic
+calculation as in Theorem~\ref{thm:transposition-pure-monodromy}.
+An orbit of the arithmetic monodromy must be a union of cycles for
+each of these two Frobenius elements. Its size can be neither 2
+nor 22 by the first partition, so the second makes the action
+transitive. The geometric monodromy orbits are permuted transitively
+by the cyclic constant quotient. The degree-one Frobenius at \(x=0\)
+generates that quotient and fixes one sheet, hence fixes its geometric
+orbit. Thus there is a single geometric orbit.
+
+The finite flat curve \(X_\Lambda\) is geometrically integral of
+degree 24 by the generic-field argument above. Geometric connectedness
+of its \'etale open transfers to characteristic zero by the same
+regularity argument over valuation rings, applied to the cover itself
+in place of its ordering scheme. Now choose any of the graph planes
+over the algebraically closed ground field, in either characteristic.
+Its \'etale open meets \(\Lambda\) in a nonempty open. The cover
+on this restricted line is still connected, so by functoriality
+the monodromy on the plane is transitive as well. Its generic
+algebra is a separable field of degree 24. Its 24 embeddings remain
+transitive over the purely transcendental extension by the \(\lambda_i\).
+They give distinct conjugates of \(\lambda_1u+\lambda_2v+\lambda_3w\)
+because \(u,v,w\) generate the algebra. The characteristic polynomial
+is therefore irreducible over that function field.
+\end{proof}
+
+\begin{corollary}[Full monodromy on an explicit eligible graph]
+\label{cor:eligible-graph-monodromy}
+On the plane \(x=b,\ p=c,\ q=a-b\), the geometric monodromy of
+the degree-24 cover is \(S_{24}\) at five and in characteristic
+zero. Its norm in Proposition~\ref{prop:pure-plane-linear-factor}
+is irreducible over the geometric base function field with the
+three independent \(\lambda_i\) adjoined.
+\end{corollary}
+\begin{proof}
+At \([a:b:c]=[1:2:4],[1:3:3],[1:0:1]\) over \(\mathbb F_5\),
+respectively, the three pure equations in \(u,v,w\) have lexicographic
+leading monomials \(u,v,w^{24}\). Their squarefree eliminants in \(w\)
+have factor degrees
+\[
+          (24),\qquad (1,23),\qquad (3,5,16).
+\]
+The 24-cycle gives transitivity. A nontrivial block system would have
+at most twelve blocks, each of size at most twelve. The 23-cycle
+would act trivially on the block system and then on each block,
+a contradiction. The 80th power of the third permutation is a
+single three-cycle.
+
+For completeness, the conjugates of this three-cycle generate a
+nontrivial normal subgroup \(N\), transitive by primitivity. Take a
+maximal subset \(S\) on which \(N\) contains every even permutation
+supported on \(S\), starting with the three letters of the cycle.
+If \(S\) is proper, some conjugate three-cycle meets \(S\) and its
+complement. If it meets \(S\) only at \(i\), conjugating by an even
+permutation of \(S\) gives a second cycle with \(i\) replaced by
+another letter \(j\in S\). Multiplying the first cycle by the
+inverse of the second gives a three-cycle with two letters in \(S\)
+and one outside. Thus in either case there is a cycle on two letters
+of \(S\) and one new letter. The alternating group on \(S\) is
+transitive on its unordered pairs, even when \(|S|=3\). Conjugating
+and inverting now gives all three-cycles on the enlarged set, which
+generate its alternating group. Maximality forces \(S\) to contain
+all 24 letters. The odd 24-cycle thus gives arithmetic group \(S_{24}\).
+
+The cyclic constant quotient has order at most two. All three base
+points are rational, so their Frobenius elements have the same
+image in this quotient. The 24-cycle and the 23-cycle have opposite
+signs, which rules out the sign quotient. Thus the geometric group
+is \(S_{24}\). The ordering-cover argument of
+Theorem~\ref{thm:transposition-pure-monodromy} transfers this
+conclusion to characteristic zero. Transitivity and the separating
+linear form give the norm assertion as above.
+\end{proof}

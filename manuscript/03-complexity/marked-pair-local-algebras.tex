@@ -1,0 +1,111 @@
+\paragraph{Isolated factors of the unrestricted two-column equations.}
+Keep \(k=\mathbb F_5\) and \(H=\{t_2=2t_1\}\). Let \(A\) be the
+coordinate algebra defined by the twelve pair equations on this \(H\).
+Inside \(\operatorname{Spec} A\) take the union of the reduced
+quadratic-field slice of Proposition~\ref{cor:gct-quadratic-pair-algebra}
+and the reduced rational-direction locus of
+Theorem~\ref{thm:marked-rational-subline}. Denote its radical ideal
+in \(A\) by \(J\). The two slices overlap in the rational point and
+two quadratic closed points. Their union has twelve closed points,
+or 51 geometric points.
+
+\begin{theorem}[A length-584 direct factor before imposing field equations]
+\label{thm:marked-pair-local-factors}
+The twelve closed points of \(V(J)\) are isolated irreducible
+components of \(\operatorname{Spec} A\). Their local rings give a
+direct product \(D\) of dimension 584 over \(k\). There is a
+decomposition
+\[
+ A\simeq D\times R,\qquad D=A/J^6,\qquad R=A/\operatorname{Ann}_A(J^6).
+\]
+The local Hilbert functions below give the dimensions of the successive
+powers of the maximal ideal modulo the next power, over the residue
+field. The last column counts the sum of local dimensions over \(k\).
+\[
+\begin{array}{l|l|l|r}
+\text{closed points}&\text{residue degrees}&\text{local Hilbert function}
+  &\dim_k\\ \hline
+\text{rational graph}&1&(1,1,1,1)&4\\
+\text{quadratic graph with no rational direction}&2&(1,1)&4\\
+\text{two length-24 companion fibers}
+   &(2,3,3,6,10)\ \text{twice}&(1,2,3,3,2,1)&576
+\end{array}
+\]
+The first two local algebras are \(k[t]/(t^4)\) and
+\(\mathbb F_{25}[t]/(t^2)\), respectively. The morphism from the third-column completion scheme to
+\(\operatorname{Spec} A\) factors through \(\operatorname{Spec}R\).
+\end{theorem}
+\begin{proof}
+At a closed point choose its residue field \(K\) and work at the
+corresponding rational point after base change to \(K\). Finite fields
+are separable over \(k\). The chosen factor of the completed local
+ring after this extension recovers the original completed local
+algebra with its coefficient field \(K\). Indeed, the roots of
+\(X^{|K|}-X\) lift the residue field uniquely, and \(K\otimes_k K\)
+splits by its embeddings. For the rational point one may also
+compute its Hilbert function after a quadratic scalar extension.
+
+Write the translated pair equations as \(f=(f_1,\ldots,f_{12})\)
+and their linear part as \(M\). Its rank is eleven in the first
+two rows of the table and ten for each point in the last row.
+Choose independent columns \(C\) and rows \(I\) with pivot block
+\(M_{I,C}\) invertible. Use the remaining edges as local variables
+\(u_1,\ldots,u_{12-|C|}\), translated to zero at the marked point.
+The equations \(f_I=0\) determine the pivot edges as formal series
+in \(u\). At each positive degree, for each monomial \(u^\alpha\),
+evaluate its coefficient \(b\) with the new pivot entries set to
+zero. The required pivot coefficient vector is
+\(-M_{I,C}^{-1}b_I\). In the nonlinear part of the translated equations, a new coefficient
+of order \(|\alpha|\) can first affect orders greater than \(|\alpha|\).
+This recursive substitution gives the completed local ring as the
+power-series ring on the free edges modulo the substituted unused
+equations.
+
+For a cutoff \(d\), retain monomials of degree at most \(d\).
+Multiply each substituted unused equation by each such monomial,
+discarding higher terms. The corank of their coefficient matrix is
+\(\dim_K \mathcal O/\mathfrak m^{d+1}\), where \(\mathcal O\) is the
+chosen local algebra. The checker computes the original permanent
+by convolution of series in these free edges. It recovers all
+twelve binary pencil coefficients at each step by degree-four
+interpolation on the 15 simplex nodes over \(k\), and checks that
+every solved row vanishes. The successive increments in the corank
+are the displayed Hilbert functions, followed by zero at degrees
+four, two and six, respectively. When the increment vanishes at
+\(d\), the finitely generated ideal \(\mathfrak m^d\) equals
+\(\mathfrak m\mathfrak m^d\) and hence vanishes by Nakayama
+\cite{stacksNakayama}. Thus the local dimensions are exact,
+including nilpotents. In the two one-variable cases the class of the
+free coordinate generates the maximal ideal, giving the displayed truncated
+polynomial algebras.
+
+A closed point with Artinian local ring is isolated in a Noetherian
+scheme because it is an irreducible component and lies on no other
+component, and there are only finitely many components. Its
+open-and-closed subscheme consequently splits off as a direct
+factor. At each of the twelve isolated points \(J\) localizes to
+the maximal ideal, while on their complement it generates the unit
+ideal. The Hilbert functions give \(J^6=0\) on \(D\), so \(J^6\)
+is exactly the complementary direct summand. Its annihilator and
+quotient give the formula. The quadratic-field and rational-direction
+exclusions give empty geometric completion fibers on all twelve
+points. Hence their open-and-closed preimage in the completion
+scheme is empty, proving the last assertion.
+\end{proof}
+Every closed point of the complementary factor, if any, has degree
+at least three and its graph contains no prime-field projective
+direction. The dimension and support of \(R\) remain open. The involution
+\(\tau=(03)\) acts without fixed geometric points on this residual,
+since Theorem~\ref{thm:marked-rational-subline} accounts for the
+entire fixed scheme on \(H\).
+
+On \(D\), the two eigenspaces of \(\tau\) on functions each have
+dimension 292 over \(k\). Indeed, at each of the 49 fixed geometric
+points the fixed scheme is reduced, so the tangent space has no
+positive eigenvector. The action is therefore \(-1\) on the
+cotangent space and \((-1)^i\) on each graded layer
+\(\mathfrak m^i/\mathfrak m^{i+1}\). The Hilbert functions in the
+first and third rows of the table have equal even and odd sums.
+The two remaining geometric points are exchanged, so their two
+length-two local factors also contribute equally. As \(2\) is
+invertible, dimensions in each eigenspace add along the filtration.

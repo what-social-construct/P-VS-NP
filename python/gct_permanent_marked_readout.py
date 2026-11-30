@@ -77,8 +77,8 @@ def pure_directions(readout):
     return zip(edges[valid], matrices[valid])
 
 
-def companion_unit_basis(marked, readout):
-    """Eliminate the affine polar equations, then check the full binary coefficient ideal."""
+def companion_equations(marked, readout):
+    """Eliminate the consistent affine polars; retain the equations and restored edges."""
     nodes = np.vstack((np.zeros(6,dtype=int), np.eye(6,dtype=int)))
     samples = evaluated_pencil(marked, graph_matrices(nodes, readout))
     polars = np.array([samples[i,1] for i in (1,2,3)])
@@ -94,7 +94,13 @@ def companion_unit_basis(marked, readout):
     fixed = {(i,j):algebra(int(marked[i,j])) for i in range(4) for j in range(i,4)}
     coefficients = pencil_coefficients(algebra,(fixed,companion))
     assert all(j >= 2 for _,j,_ in coefficients)
-    basis = sp.groebner([f.as_expr() for f in coefficients.values()], *algebra.symbols,
+    return list(coefficients.values()), tuple(edges[j] for j in range(6))
+
+
+def companion_unit_basis(marked, readout):
+    """Check the reduced basis of the affine companion ideal."""
+    equations, edges = companion_equations(marked, readout)
+    basis = sp.groebner([f.as_expr() for f in equations], *edges[0].ring.symbols,
                         modulus=5, order="grevlex")
     return list(basis) == [1]
 

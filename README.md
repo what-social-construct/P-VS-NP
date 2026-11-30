@@ -226,9 +226,11 @@ python3 python/gct_permanent_marked_readout.py
 ~~~
 
 **The full level scheme at five is empty or has at least six irreducible components.**
-For each Frobenius cycle of vertex orbits, the coordinate algebra has
+The five Frobenius twists exclude every vertex orbit defined over
+$\mathbb F_{25}$. A nonempty scheme therefore has at least 72 geometric
+planes. For each Frobenius cycle of vertex orbits, the coordinate algebra has
 $24/e$ isomorphic local factors, where $e$ is the order of a permutation
-of four vertices. This allows nilpotents in the factors. Existence of
+of four vertices. Each factor comes from the local algebra of the quotient by extending its residue field. Existence of
 a geometric level three-plane on the injective branch remains open.
 [Arithmetic decomposition](manuscript/03-complexity/level-orbit-decomposition.tex) · [Lean calculation on the 24 labelings](lean/PvsNP/LabeledFiber.lean)
 
@@ -242,12 +244,38 @@ degree on this readout plane, the rank decomposition gives an exact
 matrix test for the length of the completion fiber.
 [All readout planes](manuscript/03-complexity/quadratic-readout-orbits.tex) · [Seven-point slice and individual directions](manuscript/03-complexity/marked-quadratic-pairs.tex) · [Rank decomposition](manuscript/03-complexity/marked-rank-decomposition.tex) · [Permutation-fixed directions](manuscript/03-complexity/marked-symmetric-slice.tex)
 
+On this same readout plane the unrestricted pair algebra has a
+length-584 direct factor supported on twelve closed points. These
+account for 51 geometric points, including points of degrees 6 and
+10. Every third-column completion factors through the complement.
+[Field factors on the rational-direction locus](manuscript/03-complexity/marked-rational-subline.tex) · [Local algebras and residual](manuscript/03-complexity/marked-pair-local-algebras.tex)
+
+The full scheme of single pure projective directions is geometrically
+integral of degree 24 at five and over $\mathbb C$. Its projection to
+$\mathbb P^5$ has geometric monodromy $S_{24}$. Directions fixed by
+one transposition split into a geometrically integral surface and
+four rational double points. A level three-plane exists exactly when
+the degree-24 polynomial acquires a linear factor on a suitable base
+plane. The admissible base planes have nine parameters, the
+coefficients of three linear forms in the readout coordinates. A general
+choice still gives an irreducible polynomial with group $S_{24}$. Every
+graph in the explicit family $x=a-b+\alpha c,\ p=\beta c,\ q=\gamma c$
+also gives an irreducible polynomial, for arbitrary geometric scalars.
+On the concrete graph $x=b,\ p=c,\ q=a-b$, the group is again $S_{24}$.
+The six rational positive readout slopes at five already exclude six
+seven-dimensional families of these graphs.
+[Pure directions and monodromy](manuscript/03-complexity/marked-pure-monodromy.tex)
+
 ~~~sh
 python3 python/gct_marked_completion.py
 python3 python/gct_marked_quadratic_pairs.py
 python3 python/gct_quadratic_readout_orbits.py
 python3 python/gct_quadratic_marked_directions.py
 python3 python/gct_marked_direction_slice.py --msolve msolve
+python3 python/gct_marked_rational_subline.py
+python3 python/gct_marked_pair_local_algebras.py
+python3 python/gct_marked_pure_monodromy.py
+python3 python/gct_level_quadratic_quotient.py
 ~~~
 
 ~~~sh
@@ -386,7 +414,7 @@ and its two fixed columns. Each system gives a unit Gröbner basis
 with the same msolve command.
 
 The exact Frobenius searches show that a nonempty fiber at five must
-have at least 48 geometric points. An upper bound of seven on the
+have at least 72 geometric points. An upper bound of eleven on the
 dimension of the star chart's invariant quotient would settle the
 nonexistence question. The generator command lists the 127 orbit sums
 needed for a multiplication-closure check.
@@ -399,8 +427,10 @@ python3 python/gct_permanent_plucker.py --star-invariants
 The centered Fourier chart replaces the quartics by 15 equations
 that reduce degree-four center-diagonal monomials to lower degree.
 The degree-seven obstruction below shows that expressing all 127
-generators in a seven-dimensional span requires a higher-degree
-ideal multiple in at least one identity.
+generators in a span with at most nineteen entries and first entry one
+requires a product of degree at least eight in at least one ideal identity.
+The Fourier pairing has rank 20 on the constant and the 26 displayed
+low-degree orbit sums.
 
 ~~~sh
 python3 python/gct_permanent_plucker.py --star-fourier-center > /tmp/gct-star-center.ms
@@ -409,7 +439,7 @@ gzip -dc gct_permanent_star_span_degree7.dual.gz | python3 python/gct_permanent_
 
 Use `python3 python/gct_permanent_closure.py certificate.json` to
 replay a proposed closure certificate. The `basis` array must list
-one to seven invariant polynomials, starting with one. A polynomial
+one to eleven invariant polynomials, starting with one. A polynomial
 is a list of terms `[coefficient, variable_indices]` with repeated,
 zero-based indices in the variable order printed by `--star`.
 The constant one is `[[1, []]]`.

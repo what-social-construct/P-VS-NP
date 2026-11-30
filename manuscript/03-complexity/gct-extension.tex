@@ -781,7 +781,10 @@ split quadratic form, and excludes all 32 Witt charts by the
 column and pair tests of Section~\ref{sec:gct-modular}.
 Hence Frobenius stabilizes no \(S_4\) orbit. A nonempty special
 fiber must have at least two orbits of size 24, so it has at least
-48 distinct geometric points.
+48 distinct geometric points. The quadratic twist computation in
+Theorem~\ref{thm:level-quadratic-quotient} excludes Frobenius cycles
+of length two on the same set of vertex orbits. Thus nonemptiness
+requires at least three orbits and 72 distinct geometric points.
 
 The reduced generic fiber has the same lower bound if nonempty.
 Take the image of the finite star algebra over \(\mathbb Z_{(5)}\)
@@ -789,17 +792,17 @@ in its reduced generic fiber. It is a finite torsion-free module
 over a discrete valuation ring, hence finite free. Its rank is
 the number of complex points. Its special fiber has length
 equal to that rank and has nonempty \(S_4\)-stable support, so
-the rank is at least 48.
+the rank is at least 72.
 
 Let \(A\) be the coordinate algebra of the star chart over
 \(\mathbb F_5\), and let \(S_3\) fix the star center. Each
 \(S_3\) orbit of points has size six. Averaging over \(S_3\)
 shows that the invariant algebra surjects onto the invariants of
 the reduced geometric fiber after extending scalars.
-Thus nonemptiness implies \(\dim_{\mathbb F_5} A^{S_3}\ge8\).
-An upper bound of seven on this dimension would prove geometric
+Thus nonemptiness implies \(\dim_{\mathbb F_5} A^{S_3}\ge12\).
+An upper bound of eleven on this dimension would prove geometric
 emptiness at five and hence nonexistence over \(\mathbb C\).
-The same lower bound of eight holds for each nonempty branch of
+The same lower bound of twelve holds for each nonempty branch of
 the Hodge decomposition, since its support is stable under both
 \(S_4\) and Frobenius. One can therefore test the two invariant
 dimensions separately. Using \(R/(D)\) for the collision test
@@ -816,7 +819,7 @@ multiples. These leading parts agree in the quotient with
 invariants of lower degree. The resulting \(4,22,71,30\) classes
 generate \(A^{S_3}\), since averaging preserves surjectivity
 onto the quotient. To establish the required upper bound, it
-suffices to exhibit a span of at most seven invariant classes
+suffices to exhibit a span of at most eleven invariant classes
 containing one and closed under multiplication by these 127
 generators.
 Finding that span remains open.
@@ -841,15 +844,23 @@ the entire degree-seven Macaulay span. The equivariant Fourier
 change preserves the degree bounds, after adjoining \(\omega\)
 if necessary.
 
-The kernel of the pairing in low degree has dimension at most
-\(39-20=19\), so the 27-dimensional subspace has pairing rank at
-least eight. If a span with at most seven entries and first entry
-\(1\) closed under the generators using only degree-seven ideal
-multiples in its products with \(1\), the pairings of all these
-generators would lie in the span of at most seven pairing vectors.
-It follows that at least one of the identities expressing a
-generator in the proposed span must use an ideal multiple of
-degree eight or higher.
+The rank on the displayed 27-dimensional subspace is exactly 20.
+To check it on the original generators, use a primitive cube root
+\(\omega\) and express the ordinary leaf entry of index \(l\) in
+column \(i\) as
+\[
+       \frac{1}{3}\sum_{p,m=0}^2 \omega^{ip-lm} f_{p,j,m}.
+\]
+Here \(j\) records a leaf diagonal or its opposite leaf edge.
+The checker expands the constant and the 26 ordinary orbit sums
+under this linear substitution, reduces \(\omega^2=-1-\omega\),
+and pairs their coefficients with the verified functionals. All
+27 vectors descend to \(\mathbb F_5\). Row reduction gives rank 20.
+In a proposed closed span with at most 19 entries and first entry
+\(1\), product identities with \(1\) of degree at most seven would
+put the entire image in the span of at most 19 pairing vectors.
+Thus at least one generator identity uses an ideal multiple of degree
+eight or higher. This includes the eleven-element target above.
 
 In general, let \(M_d\) be the vector space of permitted ideal
 multiples through degree \(d\), and let \(U_0\) be the span of one

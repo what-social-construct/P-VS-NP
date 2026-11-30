@@ -4,11 +4,92 @@ Let \(Y_5\) be the finite scheme of symmetric level three-planes at
 labelings in its \(S_4\)-orbit. The arithmetic components can be
 described before determining which orbits occur.
 
+\begin{theorem}[No quadratic point on the vertex quotient of level planes]
+\label{thm:level-quadratic-quotient}
+No \(S_4\)-orbit of geometric level three-planes is fixed by the
+25th-power Frobenius. Hence the quotient has no closed point of
+degree one or two over \(k\). Over \(\mathbb C\), no orbit of vertex
+labelings of a level three-plane is defined over a number field
+having a residue-degree-one or residue-degree-two place at five.
+\end{theorem}
+\begin{proof}
+Put \(K=\mathbb F_{25}\). A fixed orbit would give a plane \(L\)
+with \(F^2 L=gL\) for some vertex permutation \(g\). Conjugating the
+labels lets us choose \(g\) from the five rows below. For
+\(e=\operatorname{ord}(g)\), iteration shows that \(L\) is defined
+over \(E=\mathbb F_{25^e}\), since its unique readout matrix is then
+fixed by \(F^{2e}\).
+
+Work in the edge and readout spaces over \(E\) and solve
+\(v^{25}=gv\), where the power is entrywise. A coordinate cycle
+of length \(m\) is determined by one element of \(\mathbb F_{25^m}\).
+A power basis of this seed field over \(K\) gives \(m\) rows, with
+successive entries obtained by 25th power. This gives six edge rows
+and four vertex rows. The trace of a vertex row belongs to \(K\).
+Eliminating one nonzero trace leaves a basis \(r,s,u\) of the
+three-dimensional traceless fixed space over \(K\). The script checks
+that both bases also have full rank over \(E\). The invertible
+readout of \(L\) commutes with \(g^{-1}F^2\). Therefore the columns
+above \(r,s,u\) each have six edge coordinates in \(K\) in the
+chosen edge basis.
+
+For a column with fixed readout, the quadratic part in its six
+coordinates has top form the edge Gram form. Choose a nonzero
+isotropic vector in the first three edge coordinates and use it
+as the final basis vector. The quadratic is now affine in the last
+coordinate. Solving it for all \(25^5\) assignments of the others
+retains every value when both coefficients vanish. The pure cubic
+and quartic then give the two lists of columns above \(r,s\).
+For the mixed coefficients the program first interpolates the
+three homogeneous permanent forms on the affine family with
+edges \(x\) and readout \(r+ts\). The six edge derivatives and the
+\(t\)-derivative at zero give the three linear polars in the second
+edge column. All coefficients lie in \(K\) because the permanent
+is invariant under vertex relabeling. On the pairs passing the
+polars, the original labeled permanent is evaluated on three
+further slopes as in Proposition~\ref{prop:gct-quadratic-marked-pairs}.
+This imposes the entire binary identity over \(E\).
+
+The first two counts in each row are the sizes of the pure column
+lists. The third counts pairs. The last four entries partition the
+pairs by the first-order rank and the obstruction to a third column
+above \(u\). The rank-six higher test evaluates the unique linear
+solution. A rank-five unit ideal excludes the full affine line of
+linear solutions. The computation of these ten higher coefficients
+uses the original ternary permanent in the splitting field.
+\[
+\begin{array}{c|rr|r|rr|rr}
+ &\multicolumn{2}{c|}{\text{pure columns}}&&
+ \multicolumn{2}{c|}{\rank 6}&\multicolumn{2}{c}{\rank 5}\\
+ g&r&s&\text{pairs}&\text{inconsistent}&\text{higher}&
+ \text{inconsistent}&\text{unit}\\ \hline
+ 1&16564&16564&34&12&11&7&4\\
+ (01)&15852&15493&8&0&3&3&2\\
+ (01)(23)&15164&16070&0&0&0&0&0\\
+ (123)&16083&15483&0&0&0&0&0\\
+ (0123)&15546&15523&0&0&0&0&0
+\end{array}
+\]
+No row admits a third column, even after extending its coefficients
+to \(\bar k\). This accounts for every possible \(g\).
+
+For specialization let \(\mathcal A\) be the finite level algebra
+over \(\mathbb Z_{(5)}\) of Section~\ref{sec:gct-path}. Its invariant
+subalgebra \(\mathcal A^{S_4}\) is finite over this base. Since
+24 is invertible, the averaging projector commutes with passage
+to either fiber. Geometric quotient points are vertex orbits,
+as in Proposition~\ref{prop:level-quotient-torsor}. A number field
+over which the orbit is defined thus gives a point of the generic
+quotient. By properness of this finite quotient it specializes to a
+point over the residue field of the place. Neither residue degree
+one nor two is possible by the calculation above.
+\end{proof}
+
 \begin{theorem}[Local algebra decomposition of the level scheme]
 \label{thm:level-frobenius-decomposition}
 Group the geometric points of \(Y_5\) into \(S_4\)-orbits and let
 \(q\) run through the Frobenius cycles of those orbits. For each
-\(q\) there are integers \(d_q\ge2\) and
+\(q\) there are integers \(d_q\ge3\) and
 \(e_q\in\{1,2,3,4\}\), with \(d_qe_q\ge3\), and a local Artin
 \(k\)-algebra \(A_q\) such that
 \[
@@ -18,13 +99,14 @@ Group the geometric points of \(Y_5\) into \(S_4\)-orbits and let
 \]
 Here the power denotes a direct product. If the level scheme is
 inhabited, it has at least six distinct irreducible components over
-\(k\) and at least 48 geometric points. A single Frobenius orbit
+\(k\) and at least 72 geometric points. A single Frobenius orbit
 cannot be its support.
 \end{theorem}
 \begin{proof}
 Finiteness, freeness of the vertex action on geometric planes, and
 the absence of a Frobenius-stable vertex orbit were proved in
-Section~\ref{sec:gct-path}. Fix a cycle of length \(d_q\) in the set
+Section~\ref{sec:gct-path}. Theorem~\ref{thm:level-quadratic-quotient}
+further excludes quotient degree two. Fix a cycle of length \(d_q\) in the set
 of vertex orbits. Choose a geometric point \(y\) above its first
 orbit and write \(F^{d_q}(y)=g y\). The return map on the 24 points
 \(a y\) is \(a y\mapsto (a g)y\) since Frobenius commutes with
@@ -42,11 +124,130 @@ local Artin factors \cite{stacksArtinianFactors}. Left vertex translations permu
 points above \(q\) transitively and act over \(k\) on the full
 scheme. Their induced maps therefore identify all the local factors
 above \(q\) as \(k\)-algebras, including their nilpotents. Grouping
-these factors gives the formula. Since \(d_q\ge2\) and \(e_q\le4\),
-a single quotient cycle already accounts for at least 48 geometric
+these factors gives the formula. Since \(d_q\ge3\) and \(e_q\le4\),
+a single quotient cycle already accounts for at least 72 geometric
 points and six closed points. In dimension zero each closed point
 is an irreducible component.
 \end{proof}
-The number of quotient cycles and the local lengths of the factors
-are undetermined. The formula permits the zero algebra, corresponding
-to the empty level scheme.
+
+\begin{proposition}[Descent of the local factors to the vertex quotient]
+\label{prop:level-quotient-torsor}
+Set \(A=\Gamma(Y_5,\mathcal O_{Y_5})\), \(G=S_4\) and \(B=A^G\).
+The map \(\operatorname{Spec}A\to\operatorname{Spec}B\) is a finite
+\'etale \(G\)-torsor of rank 24. The closed points \(q\) of the
+quotient index the cycles in Theorem~\ref{thm:level-frobenius-decomposition}.
+With \(B_q\) its local ring and \(k_q=\mathbb F_{5^{d_q}}\) its residue
+field, the complete factorization as a \(B\)-algebra is
+\[
+ A\simeq\prod_q
+ \left(B_q\otimes_{k_q}\mathbb F_{5^{d_qe_q}}\right)^{24/e_q},
+ \qquad \dim_k A=24\dim_k B .
+\]
+Each individual factor above \(q\) has the same local length as \(B_q\).
+\end{proposition}
+\begin{proof}
+Extend scalars to \(\bar k\), writing \(\bar A,\bar B\) for the
+resulting rings. Invariants commute with this flat base change
+because they are the kernel of \(a\mapsto(ga-a)_{g\in G}\).
+Decompose \(\bar A\) into its local Artin factors. On one geometric
+orbit choose \(y\) and identify every factor with
+\(R=\mathcal O_{Y_{\bar k},y}\) by the unique group element taking
+\(y\) to its label. The action on this product is the regular
+permutation of the 24 copies of \(R\). Its invariant algebra is
+the diagonal \(R\). Over \(\bar k\) the quotient is therefore a
+disjoint union of trivial torsors over local rings, including their
+nilpotents. In particular the quotient points are exactly the
+vertex orbits. The finite algebra \(A\) is faithfully flat of rank
+24 over \(B\), and the torsor comparison
+\[
+ A\otimes_B A\longrightarrow\prod_{g\in G} A,\qquad
+ a\otimes a'\longmapsto (a\,g(a'))_g
+\]
+is an isomorphism, as verified after the faithfully flat scalar
+extension above. The split local description also gives
+\'etaleness by faithfully flat descent.
+
+The local Artin ring \(B_q\) is henselian. It contains a canonical
+copy of \(k_q\) since each residue element lifts uniquely to a root of
+\(X^{5^{d_q}}-X\), whose derivative is \(-1\). These roots are
+closed under addition and multiplication in characteristic five,
+so the lifts give a section of the residue map. Reduction identifies
+finite \'etale \(B_q\)-algebras with finite \'etale \(k_q\)-algebras
+\cite{stacksHenselianEtale}. The orbit computation gives residue
+algebra \((\mathbb F_{5^{d_qe_q}})^{24/e_q}\) above \(q\). The
+displayed tensor product lifts each of these field factors and
+hence recovers \(A\) over \(B_q\). Scalar extension of a composition
+series of \(B_q\) has one copy of the extended residue field in
+each successive quotient. This proves the length assertion.
+\end{proof}
+
+\paragraph{An orbit polynomial for the full quotient algebra.}
+Order the 18 edge coefficients of the corrected-diagonal frame
+column by column as \(c_0,\ldots,c_{17}\). They generate \(A\)
+by Proposition~\ref{prop:injective-coefficient-collision}. Let \(s,U\)
+be indeterminates, and form the monic polynomial
+\[
+ \tau(s)=\sum_{i=0}^{17}c_i s^i,\qquad
+ P(U,s)=\prod_{g\in S_4}\bigl(U-g\tau(s)\bigr)\in B[s,U].
+\]
+Its coefficients in \(U,s\) generate \(B\) as a \(k\)-algebra.
+Over \(k(s)\) it gives the covering presentation
+\[
+ A\otimes_k k(s)\ \simeq\
+ (B\otimes_k k(s))[U]/(P(U,s)),\qquad U\longmapsto\tau(s).
+\]
+
+For the first assertion, extend scalars to \(\bar k\). The polynomial
+at a geometric quotient point records the 24 distinct polynomials
+\(\tau(y,s)\) at the labelings of a plane. Each records all coordinates
+of one labeled point. Unique factorization in \(\bar k[s,U]\) therefore
+separates different quotient points. At a geometric quotient point
+lift any tangent vector to one labeling using the local isomorphism
+in the proof above. If the vector annihilates all coefficients of
+\(P\), differentiate its product and substitute \(U=\tau(y,s)\).
+This yields
+\[
+ \left(\sum_{i=0}^{17}\dot c_i s^i\right)
+ \prod_{y'\ne y}\bigl(\tau(y,s)-\tau(y',s)\bigr)=0
+       \quad\text{in }\bar k[s],
+\]
+where \(y'\) ranges over the other labelings. The product is nonzero,
+so all \(\dot c_i\) vanish and the tangent vector is zero.
+In the subalgebra generated by the coefficients, each geometric
+local factor thus has just one local factor of \(\bar B\) above it,
+and the map on cotangent spaces is surjective. For this local map
+\(C\subset D\), Nakayama gives
+\(\mathfrak m_D=\mathfrak m_C D\). The residue fields are both
+\(\bar k\), so \(D=C+\mathfrak m_C D\). Applying Nakayama to the
+finite \(C\)-module \(D/C\) gives \(C=D\). Descent to \(k\) proves
+generation for the entire ring. There are at most
+\(\sum_{j=1}^{24}(17j+1)=5124\) scalar coefficients to extract.
+
+For the covering presentation, both sides are finite locally free of
+rank 24 over \(B\otimes_k k(s)\). On geometric residue fields of that
+base the polynomials \(\tau(y,s)\) give 24 distinct elements, because
+\(s\) is transcendental over \(\bar k\). The polynomials of degree
+less than 24 in \(\tau(s)\) then span the split residue algebra by
+interpolation. The homomorphism is therefore an isomorphism by the
+local determinant test. Above a given \(q\) the reduction of \(P\)
+over \(k_q(s)\) has \(24/e_q\) distinct monic irreducible factors of
+degree \(e_q\), by the return permutation of the labelings.
+
+Once a multiplication table for \(B\) is available, one linear kernel
+decides irreducibility of the quotient support. Write
+\(\Phi(b)=b^5\), a \(k\)-linear map. In each \(B_q\), the simple
+roots of \(X^5-X\) are precisely the lifts of the five prime-field
+elements. Hence
+\[
+ \ker(\Phi-\mathrm{id}_B)=\prod_q k,\qquad
+ \dim_k\ker(\Phi-\mathrm{id}_B)=\#\{q\}.
+\]
+Dimension zero detects emptiness, dimension one detects irreducible
+support, and any larger dimension counts its distinct components.
+In particular \(\dim_k B\le2\) would already force \(B=0\) by
+Theorem~\ref{thm:level-quadratic-quotient}.
+
+The defining coefficients are explicit functions of the universal
+frame. Computing their relations, the quotient points, and the local
+lengths of \(B_q\) remains open. The empty product gives the zero
+algebra if the level scheme is empty.

@@ -2,10 +2,12 @@
 
 import argparse
 import json
+from collections import defaultdict
 from itertools import combinations_with_replacement, product
 
 import numpy as np
 
+from gct_permanent_extensions import reduced_rows
 from gct_permanent_plucker import (
     EDGE_GRAPH_PIVOTS,
     edge_graph_chart,
@@ -14,6 +16,43 @@ from gct_permanent_plucker import (
     star_invariant_generators,
     star_leaf_actions,
 )
+
+
+def fourier_pairings(names, polynomials, places, index_by_monomial, values):
+    """Pair ordinary invariant polynomials of degree at most two with the Fourier duals."""
+    substitutions = []
+    for name in names:
+        column = "abc".index(name[0])
+        i, j = (int(vertex) - 1 for vertex in name[1:])
+        kind = int(i != j)
+        # Leaf diagonals use their own index, and leaf edges use the opposite leaf.
+        leaf = i if i == j else 3 - i - j
+        substitutions.append([
+            (places[6*pivot + 3*kind + mode], (column*pivot - leaf*mode) % 3)
+            for pivot, mode in product(range(3), repeat=2)
+        ])
+
+    pairings = []
+    for polynomial in polynomials:
+        coefficients = defaultdict(lambda: [0, 0, 0])
+        for powers, value in polynomial.items():
+            factors = [substitutions[j] for j, n in enumerate(powers) for _ in range(n)]
+            if len(factors) > 2:
+                raise ValueError("The Fourier pairing expects invariant polynomials of degree at most two.")
+            # Each ordinary entry is a sum of Fourier coordinates times omega^phase / 3.
+            scalar = int(value) * pow(3, -len(factors), 5)
+            for terms in product(*factors):
+                key = sum(key for key, _ in terms)
+                phase = sum(exponent for _, exponent in terms) % 3
+                coefficients[key][phase] += scalar
+        row = np.zeros(values.shape[1], dtype=np.int64)
+        for key, (constant, omega, square) in coefficients.items():
+            # omega² = -1-omega. Reflection-invariant orbit sums descend to F5.
+            if (omega - square) % 5:
+                raise ValueError("A Fourier-transformed orbit sum has a nonprime coefficient.")
+            row += ((constant - square) % 5) * values[index_by_monomial.get(key, 0)]
+        pairings.append(row % 5)
+    return np.array(pairings)
 
 
 def decode_polynomial(terms, ring):
@@ -38,13 +77,13 @@ def decode_polynomial(terms, ring):
 
 
 def verify_closure(certificate, equations, generators, actions):
-    """Check that at most seven invariant classes span a multiplicatively stable space."""
+    """Check that at most eleven invariant classes span a multiplicatively stable space."""
     ring = equations[0].ring
     if not isinstance(certificate, dict):
         raise ValueError("Expected an object with a basis and product relations.")
     basis_data = certificate.get("basis")
-    if not isinstance(basis_data, list) or not 1 <= len(basis_data) <= 7:
-        raise ValueError("The basis must list between one and seven polynomials.")
+    if not isinstance(basis_data, list) or not 1 <= len(basis_data) <= 11:
+        raise ValueError("The basis must list between one and eleven polynomials.")
     basis = [decode_polynomial(terms, ring) for terms in basis_data]
     if basis[0] != ring.one:
         raise ValueError("The first basis polynomial must be one.")
@@ -153,16 +192,20 @@ def verify_degree_seven_obstruction(source):
         for degree in range(3)
         for indices in combinations_with_replacement(range(variable_count), degree)
     })
-    _, low_generators = star_invariant_generators(maximum_degree=2)
+    ordinary_names, low_generators = star_invariant_generators(maximum_degree=2)
     seen_terms = {(0,) * variable_count}
     for generator in low_generators:
         if not generator or not seen_terms.isdisjoint(generator):
             raise ValueError("The selected low-degree orbit sums must be independent with one.")
         seen_terms.update(generator)
-    rank_bound = count + len(low_generators) + 1 - ambient
-    if rank_bound <= 7:
-        raise ValueError("The low-degree functionals do not give an obstruction to a seven-element span.")
-    return checked_rows, rank_bound
+    if (len(low_generators), ambient) != (26, 39):
+        raise ValueError("Expected 26 low-degree generators in the 39-dimensional invariant space.")
+    low_polynomials = [low_generators[0].ring.one, *low_generators]
+    actual = fourier_pairings(ordinary_names, low_polynomials, place_values, index_by_monomial, values)
+    _, pivots = reduced_rows(actual)
+    if len(pivots) != count:
+        raise ValueError("The pairing on the displayed invariant generators must have rank 20.")
+    return checked_rows, len(pivots)
 
 
 def main():
@@ -175,7 +218,7 @@ def main():
         with args.certificate as source:
             if args.degree_seven_obstruction:
                 rows, rank = verify_degree_seven_obstruction(source)
-                print(f"Verified {rows:,} bounded products and a low-degree rank of at least {rank}.")
+                print(f"Verified {rows:,} bounded products and rank {rank} on the 27 low-degree orbit sums.")
                 return
             certificate = json.load(source)
         _, equations = edge_graph_chart(EDGE_GRAPH_PIVOTS["star"])
